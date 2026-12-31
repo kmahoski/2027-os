@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+2027-OS-backup-*.json
+*.local
+*.log
+
+.openai/

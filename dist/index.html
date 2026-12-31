@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060d1d">
+  <meta name="description" content="Explore 2027 in one orbit. Plan your year, collect memories and write your 53 Friday chapters.">
+  <title>2027 OS · The Year Ahead</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./ohrid.png">
+  <link rel="preload" as="font" href="./inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./orbit.css">
+  <link rel="stylesheet" href="./plan.css">
+  <link rel="stylesheet" href="./explore.css">
+  <link rel="stylesheet" href="./remember.css">
+  <link rel="stylesheet" href="./reflect.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="app-bar">
+    <a class="brand" aria-label="2027 OS home" href="#orbit"><img alt="" width="44" height="44" src="./mark.svg"><span>2027 <b>OS</b></span></a>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div id="tools"></div>
+  </header>
+  <div id="save-error" role="alert" hidden></div>
+  <main id="main"></main>
+  <footer id="footer"></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Please enable JavaScript to use your 2027 calendar.</noscript>
+</body>
+</html>
