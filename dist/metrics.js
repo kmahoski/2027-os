@@ -87,7 +87,7 @@ for (const d of definitions) {
 }
 
 const menuOrder = [definitions[2], definitions[1], definitions[0], definitions[3]]
-let current = menuOrder[0]
+let current = definitions.find(d=>d.key==='score')
 const dateLabel = (pt,short=false) => new Intl.DateTimeFormat('en-US',{month:'short',day:short?undefined:'numeric',year:'numeric',timeZone:'UTC'}).format(pt.time)
 const superscript = n => String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')
 const timeLabel = v => {
@@ -182,7 +182,7 @@ function plot(el,d,points,logs,compact,api) {
     const path = high.map((p,i)=>(i?'L':'M')+p.x+','+p.y).join(' ')
     const years = []
     const stride = Math.max(1,Math.ceil((end-min)/31557600000*47/(right-left)))
-    for(let yr=2026;yr>=start;yr-=stride) years.push(yr)
+    for(let yr=Number(points.at(-1).date.slice(0,4));yr>=start;yr-=stride) years.push(yr)
     chart.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" aria-hidden="true">
       <defs><linearGradient id="${gradient}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#4ce7ff" stop-opacity=".35"/><stop offset="100%" stop-color="#35cbff" stop-opacity=".015"/>
@@ -223,22 +223,27 @@ function plot(el,d,points,logs,compact,api) {
 const chartBox = '<div class="mx-plot"><div class="mx-chart"></div><div class="mx-tip" hidden></div></div>'
 
 export function renderMetricWidget(element,api) {
+  const years = [...new Set(metr.map(row=>row[0].slice(0,4)))].filter(y=>+y>=2023)
   element.innerHTML = `<section class="panel mx-widget">
-    <header class="mx-row"><h2>${api.icon('activity',19)} AI progress</h2>
-      <a class="mx-details" href="#metrics">View details ${api.icon('chevron-right',15)}</a></header>
+    <header class="mx-row"><h2>AI progress</h2>
+      <a class="mx-details" href="#metrics">All metrics ${api.icon('chevron-right',15)}</a></header>
     <div class="mx-stat">
-      <div class="mx-big"></div>
-      <select aria-label="AI progress metric">${menuOrder.map(d=>`<option value="${d.key}" ${d===current?'selected':''}>${d.label}</option>`).join('')}</select>
+
+      <select class="mx-measure" aria-label="AI progress metric">${menuOrder.map(d=>`<option value="${d.key}" ${d===current?'selected':''}>${d.key==='score'?'Best average task score':d.label}</option>`).join('')}</select>
+      <select class="mx-year" aria-label="Best score through year">${years.map(y=>`<option ${y===years.at(-1)?'selected':''}>${y}</option>`).join('')}</select>
     </div>
-    <div class="mx-caption"></div>
+    <div class="mx-big"></div><div class="mx-caption"></div>
     ${chartBox}
     <footer class="mx-row"></footer>
   </section>`
+  const year=element.querySelector('.mx-year')
   let dispose
   function update() {
     dispose?.()
     const d=current
-    const best = d.points.filter(p=>p.high && (d.compute||p.date>='2023'))
+    year.hidden=d.key!=='score'
+    const best = d.points.filter(p=>p.high && (d.compute||p.date>='2023') &&
+      (year.hidden||p.date.slice(0,4)<=year.value))
     // Keep just the highest new record in each quarter on the small chart.
     const points = [...new Map(best.map(p=>[p.date.slice(0,4)+'-'+Math.ceil(+p.date.slice(5,7)/3),p])).values()]
     const last = points.at(-1)
@@ -248,7 +253,8 @@ export function renderMetricWidget(element,api) {
       <span>${d.key==='p50'?'Log · unreliable over 16h':d.compute?'Estimates · log scale':d.horizon?'Estimates · log scale':'Quarterly records'}</span>`
     dispose = plot(element,d,points,d.horizon||d.compute,true,api)
   }
-  element.querySelector('select').onchange = event => {
+  year.onchange=update
+  element.querySelector('.mx-measure').onchange = event => {
     current=definitions.find(d=>d.key===event.target.value)
     update()
   }

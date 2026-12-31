@@ -1,0 +1,190 @@
+/* My 2027. Keep the two star maps on a night sky, with journal panels in the selected theme. */
+html[data-theme=strata] body.personal {
+  --journal-secondary: #a55216;
+  --journal-compare: #7641b4;
+  --journal-danger: #b22935;
+  --journal-sky: linear-gradient(150deg, #071b3a18, #030d2382);
+}
+html[data-theme=meridian] body.personal {
+  --journal-secondary: #ffc178;
+  --journal-compare: #b4afff;
+  --journal-danger: #ff9d9f;
+  --journal-sky: linear-gradient(150deg, #01161d45, #0017198c);
+}
+
+html:is([data-theme=strata], [data-theme=meridian]) body.personal {
+  color: var(--text);
+  background: var(--base);
+
+  & > .sky { display: none; }
+
+  & main {
+    --line: inherit;
+    --panel: inherit;
+    --gold: var(--ice);
+    color: var(--text);
+    background: transparent;
+  }
+  & #main.page { padding-top: clamp(24px, 3.4vw, 48px); }
+  & main .page-heading h1 {
+    font: 620 clamp(2rem, 3vw, 2.85rem)/1.12 Inter, system-ui, sans-serif;
+    letter-spacing: -.045em;
+    margin: 8px 0 6px;
+  }
+  & .page-heading p { color: var(--muted); }
+  & .page-heading { margin-bottom: clamp(21px, 2.1vw, 30px); }
+  & main .eyebrow { color: var(--ice); font-weight: 620; letter-spacing: .15em; }
+  & :is(.photo .text-button, .day-tools .text-button) { color: var(--accent); }
+
+  /* The solar dial uses gold markers in its SVG. Match the labels and date tooltip. */
+  & :is(.visual:has(.orrery), .remember-map) {
+    --gold: #ffd292;
+    --text: #f8faff;
+    color: var(--text);
+    background: var(--journal-sky), #081327 url('./ohrid.webp') 50% 65% / cover no-repeat;
+    border-radius: 18px;
+    box-shadow: var(--shadow), inset 0 0 0 1px #9cbaff25;
+  }
+  & .visual:has(.orrery) { padding: 12px; }
+  & .orrery { width: min(100%, max(415px, calc(100svh - var(--bar) - 206px))); }
+  & .dial-labels { fill: #e6f0ff; }
+  & .universe { gap: 16px; }
+  & .title-zone h1 { color: var(--text); text-shadow: none; }
+  & .title-zone > .eyebrow::after { background: linear-gradient(90deg, var(--ice), transparent); opacity: .46; }
+  & :is(.progress-caption, .quick-stats a, .day-meta) { color: var(--muted); text-shadow: none; }
+  & :is(.quick-stats strong, .day-card h2) { color: var(--text); }
+  & :is(.quick-stats a:hover, .day-meta svg) { color: var(--accent); }
+  & .year-meter { background: var(--line); }
+  & .year-meter span::after {
+    background: var(--ice);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ice) 15%, transparent);
+  }
+  & :is(.day-card, .month-card) {
+    color: var(--text);
+    background: var(--panel);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+  }
+  & .day-meta i { background: var(--muted); opacity: .62; }
+  & :is(.day-tools, .month-head, .remember-controls) .icon-btn:not(:hover) { color: var(--text); }
+  & .day-items button:hover { color: var(--accent); }
+  & .month-head { flex-wrap: nowrap; }
+  & .month-head select { min-width: 0; padding-inline: 7px 30px; }
+  & .month-date { background-color: var(--surface); border-color: transparent; color: var(--text); }
+  & .month-date:is(:hover, :focus-visible) { background-color: var(--tint); border-color: var(--ice); }
+  & .month-date[aria-current] { box-shadow: inset 0 0 0 1px var(--muted); }
+  & .month-date[aria-pressed=true] {
+    color: var(--accent);
+    background-color: var(--tint);
+    border-color: var(--accent);
+    font-weight: 650;
+  }
+  & .month-date[aria-pressed=true][aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+  & :is(.month-date i.task-dot, .month-legend span:nth-child(2) i) { background-color: var(--journal-secondary); }
+  & .month-date i, & .month-legend i { width: 6px; height: 6px; }
+
+  /* The vision illustration has its own sunset and mountain silhouette. */
+  & .panel.plan-vision {
+    background: linear-gradient(108deg, #101d34 0%, #1e3151 68%, #32435e);
+    border-color: #3a4962;
+  }
+  & .plan-vision p { color: #fcfbf8; }
+  & .plan-vision .eyebrow { color: #ffda9c; }
+  & .plan-vision .btn {
+    color: #f8fbff;
+    border-color: #b9d5ff59;
+    background: #172844;
+  }
+  & .plan-vision .btn:is(:hover, :focus-visible) { background: #2c466a; color: #fff; outline-color: #ffda9c; }
+  & :is(.plan-quarter, .reflect-piece):is(:hover, :focus-visible) { border-color: var(--ice); }
+  & .plan-quarter .plan-stars { color: var(--ice); filter: none; }
+  & .plan-quarter:nth-child(2) .plan-stars { color: var(--journal-compare); }
+  & .plan-quarter:nth-child(3) .plan-stars { color: var(--journal-secondary); }
+  & .plan-quarter:nth-child(4) .plan-stars { color: var(--muted); }
+  & input.plan-check { border-color: var(--muted); }
+  & input.plan-check:checked { background: var(--ice); border-color: var(--ice); color: var(--on-accent); }
+  & input.plan-check:hover { border-color: var(--ice); }
+  & .plan-delete { color: var(--journal-danger); }
+  & .plan-confirm { border-color: color-mix(in srgb, var(--journal-danger) 45%, transparent); }
+
+  /* Projection and comparison lines use different hues, in addition to the dash pattern. */
+  & .explore-layout { --explore-blue: var(--journal-compare); }
+  & .explore-track { background: var(--line); }
+  & .explore-summary span { background: color-mix(in srgb, var(--journal-compare) 10%, transparent); }
+  & input.explore-range {
+    background: linear-gradient(to right, var(--ice) var(--progress), var(--line) var(--progress));
+    border: 0;
+    min-height: 0;
+    padding: 0;
+  }
+  & input.explore-range::-webkit-slider-thumb {
+    border-color: var(--panel);
+    box-shadow: 0 0 0 1px var(--ice);
+  }
+  & .explore-days button { background-color: var(--surface); color: var(--muted); }
+  & .explore-days button[aria-pressed=true] {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+    background: var(--tint);
+    color: var(--accent);
+  }
+  & .explore-days button:hover { border-color: var(--ice); }
+  & .explore-dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ice) 15%, transparent); }
+  & .explore-point:is(:hover, :focus) { box-shadow: 1px 0 var(--ice); }
+  & .explore-tip { background: var(--panel); box-shadow: var(--shadow); }
+  & #explore-compare { background-color: var(--surface); padding-right: 32px; }
+  & #explore-compare option { color: var(--text); background-color: var(--panel); }
+
+  /* Keep constellation tooltips free to extend past the edge of the map. */
+  & .remember-map {
+    margin-bottom: 16px;
+    background-position: center 35%;
+  }
+  & .remember-tooltip { z-index: 3; color: #fff; background-color: #0c182b; }
+  & .remember-key { color: var(--muted); text-shadow: none; }
+  & .remember-key i { box-shadow: none; }
+  & .remember-navigation:has(.remember-map) + .remember-key i { border-color: var(--journal-secondary); }
+  & .remember-navigation:has(.remember-map) + .remember-key span:nth-child(2) i { background-color: var(--journal-secondary); }
+  & .remember-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px 30px; }
+  & .remember-day { color: var(--text); background: var(--surface); }
+  & .remember-day.is-written { color: var(--accent); background: var(--tint); border-color: var(--accent); }
+  & .remember-day[aria-pressed=true] { color: var(--on-accent); background: var(--ice); border-color: var(--ice); }
+  & .remember-preview > div { min-width: 0; }
+
+  /* Retrospective art, letter and 12-month chart. */
+  & .reflect-card + .reflect-card { --art: var(--journal-compare); }
+  & .reflect-card .reflect-art { filter: none; }
+  & .reflect-art [fill="#112237"] { fill: var(--panel); }
+  & .reflect-search input[type=search] { padding-left: 2.45rem; }
+  & .reflect-chart i { background: linear-gradient(var(--ice), color-mix(in srgb, var(--ice) 40%, var(--panel))); }
+
+  @media (min-width: 960px) and (max-width: 1120px) {
+    & #main.dashboard { grid-template-columns: minmax(0, 1fr) minmax(304px, 42%); gap: 22px; }
+    & .quick-stats a { font-size: .8rem; gap: 5px; }
+    & .quick-stats svg { width: 15px; }
+    & .explore-layout { grid-template-columns: 308px minmax(0, 1fr); }
+    & .explore-legend { flex-wrap: wrap; }
+    & .explore-key { width: 100%; }
+    & #explore-compare { flex: 1; min-width: 0; }
+    & .reflect-card { padding: 1.4rem 27% 1.4rem 1.4rem; }
+    & .reflect-card .reflect-art { width: 25%; }
+  }
+  @media (max-width: 880px) {
+    & .orrery { width: 100%; }
+    & .universe { gap: 10px; }
+  }
+  @media (max-width: 600px) {
+    & .visual:has(.orrery) { padding: 6px; }
+    & .remember-list { gap: 10px; }
+    & .month-head { gap: 5px; }
+    & .month-head select { flex: 1; }
+    & .month-date i, & .month-legend i { width: 5px; height: 5px; }
+    & .plan-vision p { margin-bottom: 50px; }
+    & .plan-horizon { width: min(88%, 350px); }
+    & .reflect-tools { min-width: 0; }
+  }
+}
+
+html[data-theme=meridian] body.personal .panel.plan-vision {
+  background: linear-gradient(108deg, #0d1b21, #133037 76%, #223a49);
+  border-color: #29474a;
+}

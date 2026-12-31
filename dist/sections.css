@@ -1,0 +1,173 @@
+/* News, research and collection pages. Keep shared controls and media cards
+   consistent where they also appear on the overview or in a reader. */
+html:is([data-theme="strata"],[data-theme="meridian"]) {
+  & :is(.portal-page, #modal) {
+    --p-stroke: color-mix(in srgb, var(--ice) 35%, var(--line));
+    --p-body: color-mix(in srgb, var(--text) 68%, var(--muted));
+    --p-thumb: color-mix(in srgb, var(--muted) 44%, var(--line));
+  }
+
+  & .portal-page .p-heading h1 { color: var(--text); font-weight: 660; }
+  & .p-heading p { color: var(--muted); text-wrap: pretty; }
+  & :is(.p-full, .p-collection, .p-from) .panel {
+    color: var(--text);
+    background: var(--panel);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+  }
+  & .p-section-head h2 { color: var(--text); font-weight: 620; }
+  & .p-inline .icon-btn + .p-jump { border-color: var(--line); }
+  & .p-jump { font-weight: 570; color: var(--ice); }
+  & .p-jump:hover, & .p-status:hover { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+  & .p-status { color: var(--muted); }
+  & .p-save { color: var(--muted); }
+  & .p-save[aria-pressed="true"] { color: var(--ice); }
+  & .p-save[aria-pressed="true"] .icon { fill: currentColor; }
+  & :is(.p-save, .p-inline .icon-btn, .p-link-bottom .icon-btn, .p-source-option .icon-btn):not(:disabled):hover {
+    color: var(--ice);
+    background: var(--tint);
+  }
+
+  /* Filters and search use the wrapper as the focus target. */
+  & :is(.p-filterbar .p-publisher, .p-input) {
+    color: var(--text);
+    background-color: var(--panel);
+    border-color: var(--line);
+    min-height: 43px;
+    transition: border-color .16s, box-shadow .16s;
+  }
+  & .p-input > .icon { color: var(--muted); }
+  & :is(.portal-page, #modal) .p-input input[type="search"] {
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    min-height: 26px;
+    min-width: 0;
+  }
+  & .p-filterbar .p-publisher:disabled { cursor: default; background-color: var(--surface); color: var(--muted); }
+  & .p-input:hover, & .p-filterbar .p-publisher:enabled:hover { border-color: var(--p-stroke); }
+  & .p-input:focus-within {
+    border-color: var(--ice);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 14%, transparent);
+  }
+  & .p-input:focus-within > .icon { color: var(--ice); }
+  & .p-read-toggle { color: var(--p-body); min-height: 36px; }
+  & :is(.p-options, .p-read-toggle, .p-watch) input[type="checkbox"] { flex: none; accent-color: var(--ice); }
+  & :is(.p-full, .p-collection-tools, .p-watch) .p-tags {
+    max-width: 100%;
+    scrollbar-color: var(--p-thumb) transparent;
+    flex-wrap: wrap;
+  }
+  & :is(.p-full, .p-collection-tools, .p-watch) .p-tags button {
+    color: var(--p-body);
+    background: var(--surface);
+    border-color: var(--line);
+    min-height: 33px;
+    font-weight: 510;
+  }
+  & :is(.p-full, .p-collection-tools, .p-watch) .p-tags button:hover {
+    color: var(--ice);
+    border-color: var(--p-stroke);
+    background: var(--tint);
+  }
+  & :is(.p-full, .p-collection-tools, .p-watch) .p-tags button[aria-pressed="true"] {
+    color: var(--on-accent);
+    border-color: var(--ice);
+    background: var(--ice);
+    font-weight: 600;
+  }
+
+  /* News and papers */
+  & .p-full .p-row + .p-row { border-color: var(--line); }
+  & .p-full .p-row-main { color: var(--text); border-radius: 9px; }
+  & .p-full .p-story { min-width: 0; }
+  & .p-full .p-source { color: var(--ice); font-weight: 570; }
+  & .p-full .p-source i { background: var(--p-thumb); }
+  & .p-full .p-source time, & .p-full .p-read strong { color: var(--muted); }
+  & .p-full .p-story strong { font-weight: 610; line-height: 1.35; }
+  & .p-full .p-read strong { font-weight: 500; }
+  & .p-full .p-summary { max-width: 96ch; }
+  & .p-full .p-row-main:is(:hover, :focus-visible) strong { color: var(--ice); }
+
+  /* Directory, media and saved cards */
+  & .p-collection-tools .p-input { box-shadow: var(--shadow); }
+  & .p-collection-tools .p-input:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 14%, transparent); }
+  & .p-tiles :is(.p-media-card, .p-link) { transition: border-color .18s, box-shadow .18s; }
+  & .p-tiles :is(.p-media-card, .p-link):is(:hover, :focus-within) { border-color: var(--p-stroke); }
+  & :is(.p-link > a, .p-screen, .p-video):focus-visible { outline-offset: -3px; }
+  & .p-link-icon { color: var(--ice); background: var(--surface); border-color: var(--line); }
+  & .p-link a:is(:hover, :focus-visible) .p-link-icon { background: var(--tint); border-color: var(--p-stroke); }
+  & .p-link h3, & .p-media-caption strong { color: var(--text); font-weight: 610; line-height: 1.35; }
+  & .p-link a:is(:hover,:focus-visible) h3, & .p-media-caption button:is(:hover,:focus-visible) strong { color: var(--ice); }
+  & .p-media-caption > button:first-child { min-width: 0; }
+  & .p-link-bottom, & .p-media-caption span { color: var(--muted); }
+  & .p-kind { background: #0b1424cf; color: #fff; }
+  & .p-kind .icon { color: inherit; }
+  & .p-screen:is(:hover, :focus-visible) .art-play, & .p-video:hover .art-play {
+    color: var(--on-accent);
+    background: var(--ice);
+    border-color: transparent;
+  }
+
+  /* The search, watchlist, source and pin pickers share these classes. */
+  & :is(.p-options, .p-suggestions) {
+    color: var(--text);
+    scrollbar-width: thin;
+    scrollbar-color: var(--p-thumb) transparent;
+    overscroll-behavior: contain;
+  }
+  & :is(.p-option, .p-source-option, .p-suggestions > :is(a,button)) {
+    border-radius: 9px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  & .p-options :is(.p-option, .p-source-option) + :is(.p-option, .p-source-option) { border-top-color: transparent; }
+  & :is(.p-option, .p-source-option, .p-suggestions > :is(a,button)):is(:hover,:focus-within) { background: var(--tint); }
+  & .p-suggestions > :is(a,button):focus-visible { outline-offset: -2px; }
+  & .p-suggestions > .p-empty:hover { background: transparent; }
+  & .p-option > :is(svg,span), & .p-suggestions svg { flex-shrink: 0; }
+  & .p-source-option label, & .p-suggestions span { min-width: 0; }
+  & .p-option > .icon, & .p-source-option a { color: var(--ice); }
+  & .p-source-option small, & .p-suggestions small { color: var(--muted); line-height: 1.45; }
+  & .p-watch .p-tags { max-height: 21svh; overflow-y: auto; }
+  & .p-reader .p-byline { color: var(--ice); font-weight: 530; }
+  & .p-reader h2 { color: var(--text); font-weight: 630; text-wrap: pretty; }
+  & .p-reader p { color: var(--p-body); line-height: 1.7; }
+  & .p-reader .note { color: var(--muted); }
+  & .p-reader .row { padding-top: 16px; border-top: 1px solid var(--line); gap: 10px; flex-wrap: wrap; }
+  & #watch-terms { line-height: 1.6; }
+
+  @container (max-width: 565px) {
+    & .p-full .p-filterbar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; margin-block: 16px; }
+    & .p-full .p-input { grid-column: 1/-1; }
+    & .p-full .p-news .p-filterbar .p-publisher { width: 100%; }
+    & .p-full .p-read-toggle { padding-inline: 4px; }
+    & .p-full .p-inline .icon-btn { width: 32px; height: 32px; }
+    & .p-full .p-news .p-tags { gap: 6px; }
+  }
+  @media (max-width: 670px) {
+    & :is(.p-collection-tools, .p-filterbar, #modal) :is(.p-input input[type="search"], .p-publisher) { font-size: 1rem; }
+    & .p-collection-tools .p-input { flex-basis: 100%; }
+    & .p-reader h2 { font-size: 1.2rem; }
+    & .p-reader .row { gap: 7px; }
+  }
+  @media (max-width: 440px) {
+    & .p-reader .row > a { flex-basis: 100%; }
+    & .p-reader [data-note] { flex: 1; }
+    & .p-full .p-inline { gap: 3px; }
+    & .p-full .p-news .p-row .p-save { width: 32px; }
+  }
+}
+
+/* Brand glyphs have inline colors intended for dark backgrounds. */
+html[data-theme="strata"] :is(.p-option,.p-link-icon) > svg[style*="color:"] {
+  filter: saturate(1.35) brightness(.74);
+}
+html[data-theme="strata"] :is(.p-option,.p-link-icon) > svg[style*="#fff"] {
+  filter: none;
+  color: var(--text) !important;
+}

@@ -1,0 +1,323 @@
+/* Detail pages only. Keep the overview widget independent. */
+html[data-theme="strata"] body:is([data-route="metrics"],[data-route="token-lab"],[data-route="singularity"]) {
+  --lab-secondary: #7347c9;
+  --lab-warning: #8a5013;
+  --lab-slot1: #1b59ce;
+  --lab-slot2: #00756f;
+  --lab-slot3: #6b45c5;
+  --lab-slot4: #a02f75;
+  --lab-slot5: #9b4c11;
+}
+html[data-theme="meridian"] body:is([data-route="metrics"],[data-route="token-lab"],[data-route="singularity"]) {
+  --lab-secondary: #b6abff;
+  --lab-warning: #efc27e;
+  --lab-slot1: #72e9c8;
+  --lab-slot2: #7cc3ff;
+  --lab-slot3: #b7a6ff;
+  --lab-slot4: #ee99cd;
+  --lab-slot5: #f7c180;
+}
+html:is([data-theme="strata"],[data-theme="meridian"]) body:is([data-route="metrics"],[data-route="token-lab"],[data-route="singularity"]) {
+  --lab-rail: color-mix(in srgb, var(--muted) 24%, var(--panel));
+  --lab-rim: color-mix(in srgb, var(--muted) 22%, var(--line));
+  --lab-copy: color-mix(in srgb, var(--text) 78%, var(--muted));
+
+  & :is(.mx-page .panel,.tk-panel,.tk-context,.sg-columns form,.sg-columns article) {
+    background: var(--panel);
+    border-color: var(--line);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+  }
+  & :is(.sg,.tk) {
+    --ice: inherit;
+    --soft: var(--muted);
+    --edge: var(--line);
+    color: var(--text);
+  }
+  & .sg-factor input[type="range"] { --track-position: var(--progress,0%) }
+  & .tk-controls input[type="range"] { --track-position: var(--offset,0%) }
+  & :is(.sg-factor,.tk-controls) input[type="range"] {
+    background: linear-gradient(to right,var(--ice) var(--track-position),var(--lab-rail) var(--track-position)) center / 100% 5px no-repeat;
+    accent-color: var(--ice);
+    min-height: 28px;
+  }
+  & :is(.sg-factor,.tk-controls) input::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--panel);
+    background: var(--ice);
+    box-shadow: 0 0 0 1px var(--lab-rim), 0 2px 6px #172d5230;
+  }
+  & :is(.sg-factor,.tk-controls) input::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ice);
+    border: 2px solid var(--panel);
+    box-shadow: 0 0 0 1px var(--lab-rim);
+  }
+  & :is(.sg-graph,.mx-chart) stop { stop-color: var(--ice) }
+  & :is(.sg-graph,.mx-chart) stop:first-child { stop-opacity: .22 }
+  & :is(.tk-examples,.sg-tabs) {
+    background: var(--panel);
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+  }
+  & :is(.tk-examples,.sg-tabs) button {
+    color: var(--muted);
+    font-weight: 530;
+  }
+  & :is(.tk-examples,.sg-tabs) button:hover {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  & :is(.tk-examples,.sg-tabs) button[aria-pressed="true"] {
+    color: var(--ice);
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ice) 13%, transparent);
+    font-weight: 610;
+  }
+}
+
+/* AI progress */
+html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="metrics"] .mx-page {
+  --mx-accent: var(--ice);
+  --mx-muted: var(--muted);
+  --mx-border: var(--line);
+  container: progress-detail / inline-size;
+  color: var(--text);
+
+  & .page-heading h1 { font-weight: 660; color: var(--text) }
+  & .mx-switch button {
+    gap: 9px;
+    padding: clamp(15px,1.8cqw,24px);
+  }
+  & .mx-switch button:hover { border-color: var(--lab-rim) }
+  & .mx-switch button[aria-pressed="true"] {
+    background: linear-gradient(125deg,var(--tint),color-mix(in srgb,var(--panel) 60%,var(--tint)));
+    border-color: var(--ice);
+    box-shadow: inset 0 0 0 .5px var(--ice);
+  }
+  & .mx-switch button span:first-child { font-weight: 550 }
+  & .mx-switch button strong { font-size: clamp(1.5rem,3cqw,2.25rem); overflow-wrap: normal }
+  & .mx-main select {
+    min-height: 37px;
+    background-color: var(--panel);
+    border-color: var(--lab-rim);
+    color: var(--text);
+    font-weight: 490;
+  }
+  & .mx-main select:hover { border-color: var(--muted) }
+  & .mx-main select option {
+    background: var(--panel);
+    color: var(--text);
+  }
+  & .mx-main h2 { font-size: 1.2rem }
+  & .mx-chart text { fill: var(--muted) }
+  & .mx-chart path[stroke-dasharray] { stroke: var(--lab-rim) }
+  & .mx-chart path[fill="none"] { stroke: var(--ice) }
+  & .mx-chart circle[stroke] { stroke: var(--ice); fill: var(--panel) }
+  & .mx-chart circle[stroke="#b6a1ff"] { stroke: var(--lab-secondary) }
+  & .mx-chart circle:not([stroke]) { fill: var(--ice) }
+  & .mx-chart .mx-cursor circle { stroke: var(--panel); fill: var(--ice) }
+  & .mx-legend label i { background: var(--lab-secondary) }
+  & .mx-tip {
+    color: var(--text);
+    background: var(--panel);
+    border-color: var(--lab-rim);
+    box-shadow: 0 5px 22px #10254725;
+    padding: 10px 14px;
+    font-size: .875rem;
+  }
+  & .mx-tip strong { font-weight: 620 }
+  & .mx-guide .mx-warning {
+    background: color-mix(in srgb,var(--lab-warning) 7%,var(--panel));
+    color: var(--lab-warning);
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: .875rem;
+  }
+  & .mx-guide .mx-footnote { color: var(--lab-copy) }
+  & .mx-link { min-height: 28px; font-size: .875rem }
+  & .mx-link:hover { color: var(--ice); text-decoration: underline; text-underline-offset: 3px }
+  & .mx-scroll { scrollbar-color: var(--lab-rim) transparent }
+  & .mx-scroll thead th { background: var(--panel) }
+  & .mx-scroll th[aria-sort="none"] button:hover { color: var(--text) }
+  & .mx-scroll button:focus-visible { outline-offset: -1px }
+  & .mx-scroll tbody tr:hover { background: var(--surface) }
+  & .mx-scroll tbody td:nth-child(3) { font-weight: 550 }
+  & .mx-scroll tbody th { font-weight: 510 }
+  & .mx-scroll tbody tr:last-child > * { border-bottom: none }
+}
+html[data-theme="strata"] body[data-route="metrics"] .mx-main select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23465a74' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+@container progress-detail (max-width: 920px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="metrics"] .mx-focus {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@container progress-detail (max-width: 770px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="metrics"] .mx-page .mx-switch {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+}
+@container progress-detail (max-width: 365px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="metrics"] .mx-page .mx-switch {
+    gap: 8px;
+    & button { gap: 6px; padding: 13px 10px }
+    & button strong { font-size: clamp(1.15rem,6.75cqw,1.5rem) }
+    & button span:first-child { font-size: .8rem }
+  }
+}
+
+/* Token lab. The row, probability band and selected token use the same palette. */
+html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="token-lab"] .tk {
+  & header { margin-top: 16px }
+  & .tk-back { font-weight: 520 }
+  & h1 { font-size: clamp(1.9rem,3.9cqw,2.95rem); letter-spacing: -.045em }
+  & .tk-back:hover, & .tk-reset:hover, & summary:hover { color: var(--text) }
+  & .tk-context {
+    background: linear-gradient(105deg,var(--tint),color-mix(in srgb,var(--panel) 54%,var(--tint)));
+    border-color: color-mix(in srgb,var(--ice) 14%,var(--line));
+  }
+  & .tk-context .tk-step { color: var(--muted) }
+  & .tk-sentence i { border-color: color-mix(in srgb,var(--ice) 58%,transparent); background: var(--panel) }
+  & .tk-sentence span { color: var(--lab-secondary) }
+  & .tk-head, & p.tk-note, & .tk-label, & .tk-value { font-size: .8125rem }
+  & [data-choice="0"], & .tk-band i:nth-child(1), &:has([data-choice="0"][aria-pressed="true"]) .tk-sentence strong { --series: var(--lab-slot1) }
+  & [data-choice="1"], & .tk-band i:nth-child(2), &:has([data-choice="1"][aria-pressed="true"]) .tk-sentence strong { --series: var(--lab-slot2) }
+  & [data-choice="2"], & .tk-band i:nth-child(3), &:has([data-choice="2"][aria-pressed="true"]) .tk-sentence strong { --series: var(--lab-slot3) }
+  & [data-choice="3"], & .tk-band i:nth-child(4), &:has([data-choice="3"][aria-pressed="true"]) .tk-sentence strong { --series: var(--lab-slot4) }
+  & [data-choice="4"], & .tk-band i:nth-child(5), &:has([data-choice="4"][aria-pressed="true"]) .tk-sentence strong { --series: var(--lab-slot5) }
+  /* The model assigns fixed color styles inline, before a theme is chosen. */
+  & .tk-sentence strong { color: var(--series,var(--ice)) !important; font-weight: 640 }
+  & .tk-band i { background-color: var(--series) !important }
+  & .tk-table button { color: var(--series); min-height: 43px }
+  & .tk-table button:hover { background: var(--surface) }
+  & .tk-table button[aria-pressed="true"] {
+    background: color-mix(in srgb,var(--series) 8%,var(--panel));
+    box-shadow: inset 3px 0 var(--series);
+  }
+  & .tk-score { color: var(--muted) }
+  & .tk-table b { color: var(--text); font-weight: 575 }
+  & .tk-track { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line) }
+  & .tk-track i { background: var(--series); box-shadow: none }
+  & .tk-band span { background: var(--panel); box-shadow: 0 0 0 1px var(--text),0 1px 5px #09172e52 }
+  & .tk-band span::before { border-top-color: var(--text) }
+  & p.tk-result, & p.tk-worked, & p.tk-lesson { color: var(--lab-copy) }
+  & p.tk-lesson { border-left-color: var(--lab-secondary) }
+  & .tk-controls .tk-presets button, & .tk-reset { color: var(--muted); font-size: .82rem }
+  & .tk-controls .tk-presets button:is(:hover,[aria-pressed="true"]) { color: var(--ice); font-weight: 570 }
+  & .tk-actions button { border-color: var(--lab-rim); color: var(--text) }
+  & .tk-actions button:hover { background: var(--surface) }
+  & .tk-actions .tk-primary {
+    color: var(--on-accent);
+    border-color: var(--ice);
+    background: var(--ice);
+    box-shadow: 0 3px 10px color-mix(in srgb,var(--ice) 15%,transparent);
+  }
+  & .tk-actions .tk-primary:hover { background: color-mix(in srgb,var(--ice) 90%,var(--text)) }
+  & details { padding: 18px 0 }
+  & summary { font-weight: 550 }
+}
+@container tokenlab (max-width: 390px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="token-lab"] .tk {
+    & .tk-controls .tk-presets button { font-size: .76rem }
+    & .tk-actions button { min-width: 45%; font-size: .82rem }
+    & .tk-examples { width: 100% }
+    & .tk-examples button { flex: 1; padding-inline: 8px }
+  }
+}
+
+/* Singularity. The particle canvas is a dark, self-contained scene. */
+html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="singularity"] {
+  & main.immersive {
+    max-width: 1550px;
+    margin-inline: auto;
+    padding: 0 var(--gutter,24px) 36px;
+  }
+  & .sg {
+    background: transparent;
+    min-height: auto;
+    scroll-margin-top: var(--bar,80px);
+  }
+  & .sg-toolbar {
+    padding: 20px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & .sg-sources { padding-inline: 0; color: var(--muted); font-weight: 540 }
+  & .sg-sources:hover { color: var(--ice) }
+  & .sg-tour {
+    --soft: #a8bad1;
+    --ice: #90e0ff;
+    --edge: #b0c8ff31;
+    --text: #f5f8ff;
+    color: var(--text);
+    background: #060912;
+    color-scheme: dark;
+    border-radius: 21px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-height: clamp(560px,calc(100svh - var(--bar,74px) - 120px),920px);
+  }
+  & .sg-story h1, & .sg-next { text-shadow: none }
+  & .sg-story h1 { color: var(--text) }
+  & .sg-chapters { grid-template-columns: repeat(5,minmax(0,1fr)) }
+  & .sg-chapters button { min-width: 0 }
+  & .sg-chapters button:focus-visible { outline-offset: 0 }
+  & .sg-chapters button span { color: #93a6bf }
+  & .sg-chapters button[aria-current] span { color: var(--ice) }
+  & .sg-lab { background: transparent; padding: 18px 0 12px }
+  & .sg-lab > p, & .sg-lab details p, & .sg-metrics span { color: var(--muted) }
+  & .sg-lab h1 { font-size: clamp(1.95rem,4cqw,3.25rem) }
+  & .sg-lab h2 { font-weight: 620 }
+  & .sg-lab .sg-kicker { font-size: .76rem; color: var(--ice) }
+  & .sg-factor p { font-size: .83rem }
+  & .sg-factor output { font-variant-numeric: tabular-nums }
+  & .sg-metrics div:last-child { color: var(--lab-secondary) }
+  & .sg-metrics div:last-child span::before { border-color: var(--lab-secondary) }
+  & .sg-graph path[stroke] { stroke: var(--ice) }
+  & .sg-graph path[stroke-dasharray] { stroke: var(--lab-secondary) }
+  & .sg-graph, & .sg-axis { color: var(--muted); font-size: .8125rem }
+  & .sg-lab summary, & .sg-refs a { color: var(--ice); font-weight: 550 }
+  & .sg-refs article { border-bottom-color: var(--line) }
+  & .sg-refs small, & .sg-refs p { color: var(--muted) }
+}
+html[data-theme="meridian"] body[data-route="singularity"] .sg-tour {
+  --ice: #77eace;
+  --soft: #a3b9bd;
+  & .sg-next {
+    color: #08181a;
+    background: var(--ice);
+  }
+}
+@container singularity (max-width: 729px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="singularity"] {
+    & .sg-tour { min-height: 0; border-radius: 17px }
+    & .sg-controls { gap: 6px }
+    & .sg-chapters { padding-inline: 14px; gap: 8px }
+    & .sg-chapters button { font-size: clamp(.72rem,2.8cqw,.91rem) }
+    & .sg-kicker { letter-spacing: .1em }
+    & .sg-tabs button { padding-inline: 9px }
+    & .sg-columns { gap: 16px }
+  }
+}
+@container singularity (max-width: 400px) {
+  html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="singularity"] {
+    & .sg-toolbar { padding-block: 14px; gap: 6px }
+    & .sg-tabs button { padding-inline: 8px }
+    & .sg-tour { --margin: 16px }
+    & .sg-controls > span { font-size: .75rem }
+    & .sg-chapters { display: flex; flex-wrap: wrap; gap: 9px; padding-bottom: 20px }
+    & .sg-chapters button { flex: 1 0 28%; padding: 8px 0; font-size: .75rem }
+    & .sg-actions button { font-size: .84rem }
+    & .sg-actions .sg-next { padding-inline: 14px; gap: 8px }
+    & .sg-factor label { gap: 6px; font-size: .86rem }
+    & .sg-lab article { padding-inline: 16px }
+    & .sg-graph { margin-inline: 49px 10px }
+  }
+}

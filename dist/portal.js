@@ -163,20 +163,43 @@ function manageSources(){
 function sourceStatus(){
   return `<button type="button" class="p-status" data-action="sources" title="See status by publisher">${e(feedStatus(state().muted))}</button>`
 }
-let homeTag='All'
+let homeTag='All', storyView='cards'
+const layouts=`<div class="home-views" role="group" aria-label="Story layout">
+  <button type="button" data-view="cards" class="icon-btn" aria-label="Show cards" title="Show cards">${icon('grid-2x2',17)}</button>
+  <button type="button" data-view="list" class="icon-btn" aria-label="Show list" title="Show list">
+    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></svg>
+  </button></div>`
 function newsBox(el,home=false,research=false){
   let active=home?homeTag:'All'
-  let limit=home?5:15
+  let limit=home?3:15
   const options=research?['All','Preprints','Research news','Foundations']:filters
   const initially=options.includes(active)?active:'All'
   el.innerHTML=`<section class="p-news panel">
-    <div class="p-section-head"><h2>${icon(research?'microscope':'radio',21)} ${home?'Intelligence feed':research?'Reading desk':'Latest stories'}</h2>
-      <div class="p-inline"><div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${home?jump('feed','View all'):action('sources','Manage sources','sliders-horizontal')}</div></div>
+    <div class="p-section-head"><h2>${home?'':icon(research?'microscope':'radio',21)} ${research?'Reading desk':'Latest stories'}</h2>
+      <div class="p-inline">${home?layouts+'<button aria-label="Feed filters and status" title="Feed filters and status" aria-expanded="false" class="icon-btn home-filters">'+icon('sliders-horizontal',17)+'</button>'+jump('feed','All stories'):
+        `<div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}`}</div></div>
     ${!home?`<div class="p-filterbar">${searchBar(research?'Search research':'Filter headlines and summaries')}<select class="p-publisher" aria-label="Publication"></select><label class="p-read-toggle"><input type="checkbox">Unread</label></div>`:''}
-    ${tags(options,initially)}<div class="p-results"></div><div class="p-pagination"></div></section>`
+    ${home?`<div class="home-options" hidden><div class="p-inline"><div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}</div>${tags(options,initially)}</div>`:tags(options,initially)}
+    <div class="p-results"></div><div class="p-pagination"></div></section>`
   const target=el.querySelector('.p-results'),pagination=el.querySelector('.p-pagination')
   const search=el.querySelector('input[type=search]'),publisher=el.querySelector('.p-publisher')
   const unread=el.querySelector('input[type=checkbox]')
+  if(home){
+    const toggle=el.querySelector('.home-filters'), options=el.querySelector('.home-options')
+    const toggleFilters=open=>{
+      options.hidden=!open
+      toggle.setAttribute('aria-expanded',String(open))
+    }
+    toggle.onclick=()=>toggleFilters(options.hidden)
+    toggleFilters(active!=='All')
+    const views=el.querySelectorAll('[data-view]')
+    const layout=view=>{
+      storyView=el.dataset.layout=view
+      views.forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)))
+    }
+    views.forEach(b=>b.onclick=()=>layout(b.dataset.view))
+    layout(storyView)
+  }
   if(publisher)publisher.innerHTML='<option value="">All sources</option>'+sources.filter(s=>!state().muted.includes(s.id)&&(!research||['Labs','Research'].includes(s.category))).map(s=>`<option value="${s.id}">${e(s.name)}</option>`).join('')
   function draw(){
     let items=currentStories()
@@ -206,7 +229,7 @@ function newsBox(el,home=false,research=false){
     el.querySelector('.p-check').innerHTML=sourceStatus()
     if(publisher)publisher.disabled=active==='Foundations'
   }
-  const reset=()=>{limit=home?5:15;draw()}
+  const reset=()=>{limit=home?3:15;draw()}
   tabs(el,tab=>{active=tab;if(home)homeTag=tab;if(publisher)publisher.value='';reset()})
   if(search){search.oninput=reset;unread.onchange=publisher.onchange=reset}
   draw()
@@ -219,7 +242,7 @@ function newsBox(el,home=false,research=false){
   }
 }
 const features=[
- {type:'Immersive experience',title:'The Singularity',description:'Explore what could happen when AI starts improving itself in an interactive 3D journey.',label:'Enter experience',path:'singularity',icon:'orbit'},
+ {type:'Featured experience',title:'The Singularity',description:'What happens when AI can improve itself?',label:'Begin journey',path:'singularity',icon:'sparkles'},
  {type:'Interactive lab',title:'Inside a language model',description:'Change the temperature, sample a token and see how a language model builds its next sentence.',label:'Open token lab',path:'token-lab',icon:'brain-circuit'},
  {type:'Personal space',title:'Your year in orbit',description:'Chart 365 days around the sun and keep a record of the ideas that shape your year.',label:'Explore 2027',path:'orbit',icon:'calendar-days'}
 ]
@@ -228,19 +251,39 @@ function feature(root){
   const panel=document.createElement('section')
   panel.className='p-hero';panel.setAttribute('aria-label','Featured experiences')
   root.append(panel)
+  const sound=document.createElement('button')
+  sound.className='hero-sound icon-btn'
+  sound.innerHTML=icon('audio-lines',19)
+  sound.onclick=()=>document.getElementById('sound').click()
   function show(n){
     slide=(n+features.length)%features.length
     const t=features[slide]
     panel.dataset.slide=slide
     panel.innerHTML=`<div class="p-hero-content" aria-live="polite">
-      <div class="p-kicker">${icon(t.icon,18)} ${t.type}</div>
+      <div class="p-kicker">${icon(t.icon,16)} ${slide?t.type:'<span class="featured">Featured experience</span><span class="series">Interactive series</span>'}</div>
       <h1>${t.title}</h1>
-      <p>${t.description}</p>
-      <a class="btn primary" href="#${t.path}">${icon('play',17)} ${t.label}</a>
+      <p>${t.description}${slide?'':'<span class="feature-info"><br>Explore the possibilities in five chapters.</span>'}</p>
+      <div class="hero-buttons">
+        <a class="btn primary" href="#${t.path}">${icon('play',16)} ${t.label}</a>
+        ${slide?'':`<button class="chapter-list">${icon('book-open',18)}5 chapters</button>`}
+      </div>
     </div>
     <div class="p-dashes">${features.map((f,i)=>`<button aria-label="Show ${f.title}" aria-pressed="${i===slide}" data-slide="${i}"></button>`).join('')}</div>
     <div class="p-carousel">
       <button aria-label="Previous feature" title="Previous feature">${icon('chevron-left',18)}</button><button aria-label="Next feature" title="Next feature">${icon('chevron-right',18)}</button></div>`
+    panel.append(sound)
+    const chapters=panel.querySelector('.chapter-list')
+    if(chapters)chapters.onclick=()=>api.dialog({
+      title:'The Singularity',
+      body:`<ol class="chapter-summary">${[
+        ['The idea','What if AI could accelerate its own development?'],
+        ['Tools that discover','How AI discovered a faster way to multiply certain matrices.'],
+        ['The feedback loop','What might happen if one machine designed a better one?'],
+        ['Where progress stalls','How verification and review can slow progress.'],
+        ['Many possible futures','See how different assumptions change the simulation.']
+      ].map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol>`,
+      submit:'Begin journey',hideCancel:true,onSubmit:()=>{location.hash='singularity'}
+    })
     panel.querySelectorAll('button[data-slide]').forEach(b=>b.onclick=()=>show(+b.dataset.slide))
     panel.querySelector('.p-carousel button').onclick=()=>show(slide-1)
     panel.querySelector('.p-carousel button:last-child').onclick=()=>show(slide+1)
@@ -297,10 +340,13 @@ export function customize(){
 export function renderOverview(root){
   const has=key=>!state().hidden.includes(key)
   if(has('feature'))feature(root)
-  root.insertAdjacentHTML('beforeend',`<div class="p-deck ${!has('metrics')&&!has('links')?'p-single':''}">
-      <div class="p-feedbox"></div><aside class="p-widgets">
+  root.insertAdjacentHTML('beforeend',`<div class="p-deck">
+      <nav class="home-nav" aria-label="Quick access">${['research','token-lab','directory','orbit'].map(key=>
+        `<a href="#${key}"><span>${icon(api.symbols[key],20)}</span>${key==='orbit'?'My 2027':api.labels[key]}${icon('chevron-right',16)}</a>`
+      ).join('')}</nav>
+      <div class="p-feedbox"></div>
       ${has('metrics')?'<div class="p-metrics-widget"></div>':''}
-      ${has('links')?'<section class="p-pins panel"></section>':''}</aside>
+      ${has('links')?'<section class="p-pins panel"></section>':''}
     </div>
     ${has('media')?`<section class="p-from"><div class="p-section-head"><h2>${icon('clapperboard',20)} Watch & explore</h2>${jump('media','Media library')}</div>
       <div class="p-tiles">${media.slice(0,3).map(mediaCard).join('')}</div></section>`:''}
