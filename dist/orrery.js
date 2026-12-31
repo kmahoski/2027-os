@@ -104,7 +104,7 @@ export function createOrrery(parent,api,choose){
   parent.innerHTML=`<div class="orrery" role="slider" aria-label="Day in 2027" tabindex="0" aria-valuemin="1" aria-valuemax="365">
     <div class="corona"></div>
     ${chart(api)}
-    <div class="solar"><img src="./sun.png" draggable="false" alt=""></div>
+    <div class="solar"><img src="./sun.webp" draggable="false" alt=""></div>
     <div class="mercury track"><i></i></div>
     <div class="venus track"><i></i></div>
     <div class="earth track"><img src="${globe()}" alt=""></div>

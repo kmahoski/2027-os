@@ -1,37 +1,42 @@
 # 2027 OS
 
-Explore 365 days around the sun. The first and last days of 2027 both fall on a Friday, giving you 53 chances to capture a week in a few lines or a photograph.
+A personal AI observatory. Follow research, track how model capabilities change and explore what recursive self-improvement might look like. Keep a record of discoveries alongside your plans for 2027.
 
-![A starry sky above Lake Ohrid](dist/ohrid.png)
+![The Singularity experience](dist/horizon.webp)
 
 ## Run locally
 
-The app is plain HTML, CSS and JavaScript. With Python 3 installed, start a local web server from the repository root.
+Use Node.js 24 and npm. The app has no external package dependencies.
 
 ```sh
-python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
+npm run dev
 ```
 
-Open [2027 OS](http://127.0.0.1:3000/) in a modern browser. For hosting, serve the contents of `dist/` over HTTPS. The source files run directly without a build step or API keys.
+Open [the dashboard](http://localhost:4173) in a modern browser. The development server serves the browser files in `dist/` and handles `/api/feed`. A static-only host can show the dated news snapshot. Live updates need the feed handler.
 
-## First session
+## A first session
 
-1. **Orbit** — Drag the ring, use the left and right arrow keys or switch to Calendar to choose a day. Click the sun to return to today or the nearest day in 2027.
-2. **Plan** — Write a vision, set quarterly objectives and add a mission. Its target date appears on the calendar.
-3. **Explore** — Set a routine and select the days you’ll follow it. Save a scenario, change the schedule and compare the yearly totals.
-4. **Remember** — Choose a Friday star to add a chapter. A Friday entry can also become a chapter from the daily editor.
-5. **Reflect** — Browse the museum, seal a letter for December 31 and preview your 2027 Wrapped retrospective.
+- Select your dashboard widgets. Open the bell to watch for keywords among unread stories from the publishers you follow. Use Ctrl or Cmd + K to search.
+- Browse 12 RSS and Atom sources in **News feed** and **Research**. Save an article and turn a discovery into a journal entry.
+- Compare task horizons, evaluation scores and training compute in **AI progress**. Each chart includes its source and dates. The charts use historical data from [METR](https://metr.org/) and [Epoch AI](https://epoch.ai/).
+- Explore five 3D scenes in **Singularity** and change the assumptions in the simulation. The results illustrate possible scenarios. They do not predict a date. Use **Token lab** to try temperature and next-token sampling.
+- Visit the **Media library** for lectures, podcasts and essays. Pin frequently used links from the **Directory** or add your own.
+- Open **My 2027** for an orbital calendar, quarterly plans, routine simulations, 53 Friday chapters, a time capsule and a year-end retrospective.
 
-Use the profile button to change your display name. Lake ambience starts only when you turn it on.
+## Data and privacy
 
-## Keeping your journal safe
+The app saves entries, photos, preferences and bookmarks in IndexedDB and caches news in local storage. Changing browser, hostname or port opens a separate journal. Clearing site data can erase your records.
 
-The app saves entries, photos and settings in IndexedDB for the current browser profile and origin. Changing the browser, hostname or port opens a separate journal. Clearing site data can erase your records.
+Use **Settings → Export backup** before switching devices or clearing storage. Restore replaces the current journal. Backups include photos and the full text of any sealed letter. The time capsule uses your device clock and provides no encryption. Keep backup files private.
 
-Use **Settings → Export backup** before switching devices or clearing storage. Restore replaces the existing journal. Backups contain photos and the full text of any sealed letter. The time capsule uses your device clock and provides no encryption. Keep backup files private.
+The feed service contacts a fixed list of publishers. Headlines and excerpts link back to the original sources. Cached headlines remain available if a refresh fails. Opening video embeds connects your browser to YouTube.
 
-## Checks and credits
+## Checks and build
 
-With Node.js 22.12 or later, run `node --test` to check the calendar, Friday schedule, backup validation and local assets.
+- `npm test` runs the calendar, backup and feed tests.
+- `npm run build` creates a self-contained Worker module in `dist/server/index.js` with the static assets and RSS endpoint.
+- `node scripts/update-snapshots.mjs` refreshes the bundled fallback from the publishers. Review the changes and rebuild after updating it.
 
-The Lake Ohrid landscape and sun are AI-generated illustrations. The optional lake sound is generated ambience. The bundled [Inter](dist/inter-LICENSE.txt) and [Newsreader](dist/newsreader-LICENSE.txt) fonts and [Lucide icons](dist/lucide-LICENSE.txt) include their license notices.
+## Credits
+
+The space, Lake Ohrid and editorial artwork is AI-generated. Lake ambience is optional. See bundled notices for [Inter](dist/inter-LICENSE.txt), [Newsreader](dist/newsreader-LICENSE.txt), [Lucide](dist/lucide-LICENSE.txt) and [Simple Icons](dist/simple-icons-LICENSE.txt). Publisher content and brand marks belong to their respective owners.

@@ -1,3 +1,4 @@
+import {defaults,importPortal} from './portal-data.js'
 // Backups contain only the portable user data. The revision belongs to this browser.
 export function fresh() {
   return {
@@ -6,6 +7,7 @@ export function fresh() {
     explore: {saved: []},
     entries: [],
     capsule: null,
+    portal: defaults(),
     profile: {name: '', motion: true}
   };
 }
@@ -51,7 +53,7 @@ function list(items, parse) {
 }
 
 // Rebuild from known fields so an import can never supply app or storage metadata.
-function validate({plan, missions, explore, entries, capsule, profile}) {
+function validate({plan, missions, explore, entries, capsule, profile, portal}) {
   check(Array.isArray(plan.quarters) && plan.quarters.length === 4);
   const fridays = new Set();
   return {
@@ -81,6 +83,7 @@ function validate({plan, missions, explore, entries, capsule, profile}) {
     capsule: capsule === null ? null : {
       message: text(capsule.message, 20000, true), saved: date(capsule.saved, true), sealed: bool(capsule.sealed)
     },
+    portal: importPortal(portal),
     profile: {name: text(profile.name, 200), motion: bool(profile.motion)}
   };
 }
@@ -144,6 +147,7 @@ export async function load() {
       images = photos.getAll();
     });
     const data = snapshot.result ?? fresh();
+    data.portal ??= defaults();
     const saved = new Map(images.result.map(p => [p.id, p.photo]));
     for (const entry of data.entries) entry.photo = saved.get(entry.id) || '';
     revision = version.result ?? 0;

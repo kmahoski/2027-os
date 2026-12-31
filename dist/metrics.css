@@ -1,0 +1,187 @@
+.mx-widget,.mx-page {
+  --mx-accent:#68e4ff;
+  --mx-muted:#a1adc3;
+  --mx-border:#253044;
+  min-width:0;
+  font-variant-numeric:tabular-nums;
+}
+.mx-widget.panel,.mx-page .panel {
+  min-width:0;
+  border:1px solid #222c3e;
+  background:#101520;
+  border-radius:16px;
+}
+.mx-widget {
+  container-type:inline-size;
+  padding:19px 20px 17px;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.mx-row,.mx-widget h2,.mx-guide h2,.mx-details,.mx-stat,.mx-link,.mx-tools,.mx-legend label,.mx-legend span,.mx-citations,.mx-scroll button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.mx-row {
+  flex-wrap:wrap;
+  justify-content:space-between;
+}
+.mx-widget h2,.mx-page h2 {
+  font-size:1.1rem;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:-.022em;
+  margin:0;
+}
+.mx-widget h2 svg,.mx-guide h2 svg { color:var(--mx-accent) }
+.mx-details,.mx-link {
+  gap:5px;
+  color:var(--mx-accent);
+  font-size:.8125rem;
+  font-weight:500;
+}
+.mx-details:hover,.mx-link:hover { color:white }
+.mx-stat {
+  margin:17px 0 4px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.mx-big {
+  font-size:clamp(1.65rem,10.5cqw,2.15rem);
+  font-weight:580;
+  line-height:1.18;
+  letter-spacing:-.048em;
+  white-space:nowrap;
+}
+.mx-big small,.mx-switch small {
+  font-size:.75rem;
+  letter-spacing:0;
+  color:var(--mx-muted);
+}
+.mx-widget select,.mx-page select {
+  display:inline-block;
+  min-height:34px;
+  width:auto;
+  padding:6px 31px 6px 10px;
+  background-color:#151d2b;
+  background-size:15px;
+  background-position:right 9px center;
+  color:#e3eaf7;
+  border:1px solid #2b374b;
+  font-size:.8125rem;
+  border-radius:8px;
+}
+.mx-widget select:hover,.mx-page select:hover { border-color:#516482 }
+.mx-widget .mx-caption,.mx-widget footer,.mx-widget footer a,.mx-main .mx-caption,.mx-legend,.mx-tip span {
+  font-size:.8125rem;
+  line-height:1.45;
+  color:var(--mx-muted);
+}
+.mx-widget footer { margin-top:14px; gap:3px 8px }
+.mx-widget footer a:hover { color:var(--mx-accent) }
+.mx-plot {
+  position:relative;
+  margin-top:15px;
+  min-height:138px;
+  flex:1;
+}
+.mx-chart {
+  position:absolute;
+  inset:0;
+  cursor:crosshair;
+  touch-action:pan-y;
+}
+.mx-chart svg { display:block; overflow:visible }
+.mx-chart text { fill:#96a5be; font:400 .75rem Inter,sans-serif }
+.mx-tip {
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  max-width:100%;
+  width:max-content;
+  border-radius:9px;
+  padding:9px 12px;
+  line-height:1.5;
+  font-size:.8125rem;
+  background:#182235;
+  border:1px solid #4a5b77;
+  box-shadow:0 6px 24px #030b1999;
+}
+.mx-tip strong { display:block; font-weight:550 }
+@container(max-width:300px){
+  .mx-widget h2 { font-size:1rem }
+  .mx-big { font-size:1.62rem }
+  .mx-stat { gap:6px }
+  .mx-widget select { font-size:.775rem; padding-left:7px; padding-right:24px; background-position:right 6px center }
+  .mx-widget footer,.mx-widget footer a { font-size:.75rem }
+}
+.mx-page .page-heading h1 { margin:0 0 8px }
+.mx-switch,.mx-focus { display:grid; gap:18px; margin-bottom:18px }
+.mx-switch { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.mx-switch button {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+  text-align:left;
+  padding:19px 22px;
+  font-size:.94rem;
+}
+.mx-switch button:last-child { min-width:0 }
+.mx-switch button:hover { border-color:#47556e }
+.mx-switch button[aria-pressed=true] {
+  border-color:#4399ae;
+  background:linear-gradient(115deg,#132a38,#111d2a);
+}
+.mx-switch button[aria-pressed=true] span:first-child { color:var(--mx-accent) }
+.mx-switch button span:last-child { font-size:.8125rem; color:var(--mx-muted) }
+.mx-switch strong { font-size:clamp(1.5rem,2.5vw,2.1rem); font-weight:580; line-height:1.2; letter-spacing:-.045em }
+.mx-focus { grid-template-columns:minmax(0,2fr) minmax(316px,1fr) }
+.mx-main,.mx-guide,.mx-records { padding:24px }
+.mx-main { display:flex; flex-direction:column }
+.mx-main .mx-caption { font-size:.875rem; margin:9px 0 0 }
+.mx-main .mx-plot { min-height:285px; margin:22px 0 }
+.mx-tools { flex-wrap:wrap }
+.mx-legend { justify-content:flex-start; gap:10px 21px; font-size:.875rem }
+.mx-legend label { cursor:pointer }
+.mx-legend input[type=checkbox] { width:16px; height:16px; accent-color:var(--mx-accent); margin:0 }
+.mx-legend span:last-child { margin-left:auto }
+.mx-legend i { width:8px; height:8px; border-radius:50%; background:var(--mx-accent) }
+.mx-legend label i { background:#b6a1ff }
+.mx-guide p { font-size:.91rem; line-height:1.6; margin-top:1rem }
+.mx-guide .mx-warning { color:#edcc97 }
+.mx-guide .mx-footnote { color:#dae1ef }
+.mx-citations {
+  flex-wrap:wrap;
+  margin-top:20px;
+  padding-top:16px;
+  gap:8px 15px;
+  border-top:1px solid var(--mx-border);
+}
+.mx-records .btn { min-height:36px; font-size:.875rem; padding:7px 13px }
+.mx-scroll { margin-top:16px; overflow:auto; max-height:445px }
+.mx-scroll table { border-spacing:0; width:100%; font-size:.9rem; white-space:nowrap; text-align:left }
+.mx-scroll th,.mx-scroll td { padding:12px 16px; border-bottom:1px solid var(--mx-border); font-weight:440 }
+.mx-scroll :is(th,td):first-child { padding-left:0 }
+.mx-scroll thead th { position:sticky; top:0; background:#101520; color:var(--mx-muted); font-size:.85rem }
+.mx-scroll th[aria-sort=none] svg { opacity:.45 }
+.mx-scroll th:not([aria-sort=none]) button,.mx-scroll tbody td:nth-child(3) { color:var(--mx-accent) }
+.mx-scroll tbody td:last-child { color:var(--mx-muted) }
+.mx-scroll button:hover { color:white }
+.mx-scroll tbody tr:hover { background:#151e2d }
+@media(max-width:1020px){
+  .mx-focus { grid-template-columns:minmax(0,1fr) }
+  .mx-switch,.mx-focus { gap:12px; margin-bottom:12px }
+  .mx-switch button { padding:16px }
+}
+@media(max-width:760px){
+  .mx-main,.mx-guide,.mx-records { padding:17px }
+  .mx-switch { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mx-switch button { padding:14px; font-size:.875rem }
+  .mx-switch button span:last-child { font-size:.75rem }
+  .mx-main .mx-plot { min-height:245px }
+  .mx-legend { font-size:.8125rem; gap:11px }
+  .mx-legend span:last-child { margin-left:0 }
+  .mx-main header { gap:12px }
+}

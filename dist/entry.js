@@ -56,7 +56,7 @@ export function editor(api,date,existing,chapter=false){
       else data.entries.push(entry)
       api.selected=date
       api.save()
-      api.render()
+      if(document.body.classList.contains('personal')||document.body.dataset.route==='overview')api.render()
       api.toast(friday?'Friday chapter saved':'Entry saved')
     }
   })
