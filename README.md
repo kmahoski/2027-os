@@ -1,5 +1,7 @@
 # 2027 OS
 
+[**Launch 2027 OS**](https://year-2027-os.kliment-mahoski.chatgpt.site) · No sign-in required. Your journal and saved items stay in this browser.
+
 A personal AI observatory. Follow research, track how model capabilities change and explore what recursive self-improvement might look like. Keep a record of discoveries alongside your plans for 2027.
 
 ![The Singularity experience](dist/horizon.webp)
