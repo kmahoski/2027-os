@@ -38,7 +38,7 @@ test('First paint defaults to Strata, restores Meridian and ignores unknown them
   assert.match(a.label['aria-label'],/Meridian/)
   a.button.onclick()
   assert.deepEqual(a.layouts,['strata','meridian'])
-  assert.equal(a.meta.content,'#091016')
+  assert.equal(a.meta.content,'#090f1b')
   assert.match(a.label['aria-label'],/Strata/)
   const b=visit(t,stored)
   assert.equal(b.initial,'meridian')
@@ -59,4 +59,27 @@ test('Switch remains usable when the preference cannot be saved',t=>{
   a.button.onclick()
   assert.equal(a.layouts.at(-1),'meridian')
   assert.equal(a.notices.length,1)
+})
+
+test('Meridian keeps Strata’s blue hue and readable contrast on dark surfaces',async()=>{
+  const css=await readFile(new URL('../dist/themes.css',import.meta.url),'utf8')
+  const palette=body=>Object.fromEntries([...body.matchAll(/--([a-z-]+):\s*(#[\da-f]{6})/gi)].map(([,key,color])=>[key,color]))
+  const day=palette(css.match(/:root\s*\{([^}]+)\}/)[1])
+  const night=palette(css.match(/:root\[data-theme=meridian\]\s*\{([^}]+)\}/)[1])
+  const rgb=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255)
+  function blueHue(hex) {
+    const [r,g,b]=rgb(hex)
+    assert.ok(b>g && g>r)
+    return 240-60*(g-r)/(b-r)
+  }
+  function luminance(hex) {
+    const [r,g,b]=rgb(hex).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+    return .2126*r+.7152*g+.0722*b
+  }
+  assert.ok(Math.abs(blueHue(night.ice)-blueHue(day.ice))<10)
+  for (const key of ['base','panel','surface','tint','on-accent']) {
+    const ratio=(luminance(night.ice)+.05)/(luminance(night[key])+.05)
+    assert.ok(ratio>=4.5,key+' contrast '+ratio)
+  }
+  assert.ok(firstPaint.includes(night.base))
 })

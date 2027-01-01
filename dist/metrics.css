@@ -78,7 +78,7 @@
 [data-benchmark=p50],.mx-preview[data-metric=p50] { --mx-accent:#8555e7 }
 [data-benchmark=p80],.mx-preview[data-metric=p80] { --mx-accent:#098d83 }
 [data-theme=meridian] :is([data-benchmark=p50],.mx-preview[data-metric=p50]) { --mx-accent:#b69bff }
-[data-theme=meridian] :is([data-benchmark=p80],.mx-preview[data-metric=p80]) { --mx-accent:#66acff }
+[data-theme=meridian] :is([data-benchmark=p80],.mx-preview[data-metric=p80]) { --mx-accent:#65d8bf }
 @container (max-width:1030px) {
   .mx-overview { padding-inline:1.95cqw }
   .mx-readings button { padding-inline:1.8cqw; gap:6px }

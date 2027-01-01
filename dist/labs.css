@@ -11,8 +11,8 @@ html[data-theme="strata"] body:is([data-route="metrics"],[data-route="token-lab"
 html[data-theme="meridian"] body:is([data-route="metrics"],[data-route="token-lab"],[data-route="singularity"]) {
   --lab-secondary: #b6abff;
   --lab-warning: #efc27e;
-  --lab-slot1: #72e9c8;
-  --lab-slot2: #7cc3ff;
+  --lab-slot1: var(--ice);
+  --lab-slot2: #65d8bf;
   --lab-slot3: #b7a6ff;
   --lab-slot4: #ee99cd;
   --lab-slot5: #f7c180;
@@ -288,10 +288,10 @@ html:is([data-theme="strata"],[data-theme="meridian"]) body[data-route="singular
   & .sg-refs small, & .sg-refs p { color: var(--muted) }
 }
 html[data-theme="meridian"] body[data-route="singularity"] .sg-tour {
-  --ice: #77eace;
-  --soft: #a3b9bd;
+  --ice: inherit;
+  --soft: var(--muted);
   & .sg-next {
-    color: #08181a;
+    color: var(--on-accent);
     background: var(--ice);
   }
 }

@@ -9,7 +9,7 @@ html[data-theme=meridian] body.personal {
   --journal-secondary: #ffc178;
   --journal-compare: #b4afff;
   --journal-danger: #ff9d9f;
-  --journal-sky: linear-gradient(150deg, #01161d45, #0017198c);
+  --journal-sky: linear-gradient(150deg, #06173545, #02102a8c);
 }
 
 html:is([data-theme=strata], [data-theme=meridian]) body.personal {
@@ -185,6 +185,6 @@ html:is([data-theme=strata], [data-theme=meridian]) body.personal {
 }
 
 html[data-theme=meridian] body.personal .panel.plan-vision {
-  background: linear-gradient(108deg, #0d1b21, #133037 76%, #223a49);
-  border-color: #29474a;
+  background: linear-gradient(108deg, var(--panel), #182e54 76%, var(--tint));
+  border-color: color-mix(in srgb, var(--ice) 16%, var(--line));
 }

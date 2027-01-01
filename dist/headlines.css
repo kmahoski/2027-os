@@ -89,7 +89,8 @@
 }
 [data-theme="meridian"] .home-topics button[aria-pressed="true"],
 [data-theme="meridian"] .home-views .icon-btn[aria-pressed="true"] {
-  background: #304449;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ice) 18%, transparent);
 }
 .home-news-head .home-filters[aria-expanded="true"] {
   color: var(--ice);

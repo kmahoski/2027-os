@@ -21,9 +21,10 @@ body[data-route=overview] .portal-page {
 }
 [data-theme=meridian] .p-hero {
   --fusion:url(./meridian.webp);
-  background:#0b1721;
-  border-color:#9fe6ef1a;
+  background:#101628;
+  border-color:#9ebcff20;
 }
+[data-theme=meridian] .p-hero[data-slide="0"]:before { filter:url(#meridian-globe) }
 .p-hero:before {
   content:"";
   position:absolute;

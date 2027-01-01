@@ -12,7 +12,7 @@
     try {
       if (localStorage.getItem('2027-os-theme') === 'meridian') {
         document.documentElement.dataset.theme = 'meridian'
-        document.querySelector('meta[name=theme-color]').content = '#091016'
+        document.querySelector('meta[name=theme-color]').content = '#090f1b'
       }
     } catch {}
   </script>
@@ -36,6 +36,17 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
+  <!-- Map the globe's water, wave highlights and glints to Meridian blues. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="meridian-globe" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".84 -.71 .87 0 -.022
+                                            .33  .41 .26 0  0
+                                           -.73  .86 .87 0  0
+                                            0    0   0   1  0"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="sky" aria-hidden="true"></div>
   <button type="button" id="menu-mask" aria-label="Close menu" tabindex="-1"></button>
   <aside id="rail" aria-label="Navigation and settings">
