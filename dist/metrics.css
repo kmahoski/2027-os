@@ -59,6 +59,13 @@
   letter-spacing:-.01em;
   white-space:nowrap;
 }
+.mx-readings time {
+  white-space:nowrap;
+  color:var(--mx-muted);
+  font-size:clamp(.7rem,.96cqw,.8rem);
+  line-height:1.3;
+}
+.mx-readings time span { display:inline }
 .mx-readings .mx-big {
   font-size:clamp(1.5rem,2.62cqw,2rem);
   line-height:1.07;
@@ -80,6 +87,7 @@
   .mx-spark { height:42px }
 }
 @container (max-width:900px) {
+  .mx-readings time span { display:none }
   .mx-overview span { font-size:.94rem; gap:5px }
   .mx-overview small { font-size:.69rem }
   .mx-readings button { padding-inline:12px; gap:4px }
@@ -126,6 +134,7 @@
 .mx-preview {
   container-type:inline-size;
 }
+.mx-preview .mx-preview-date { color:var(--mx-muted); font-size:.8rem; margin-top:12px; line-height:1.5 }
 .mx-preview .mx-summary { margin-top:14px; font-size:.9rem }
 .mx-preview .mx-summary strong { display:block; color:var(--text); font-weight:550 }
 .mx-preview .mx-plot { min-height:clamp(144px,42cqw,205px) }
@@ -185,6 +194,7 @@
   display:inline-block;
   min-height:34px;
   width:auto;
+  max-width:100%;
   padding:6px 31px 6px 10px;
   background-size:15px;
   background-position:right 9px center;
@@ -226,7 +236,7 @@
   border:1px solid #4a5b77;
   box-shadow:0 6px 24px #030b1999;
 }
-.mx-tip strong { display:block; font-weight:550 }
+.mx-tip strong { display:block; font-weight:550; overflow-wrap:anywhere }
 @container (max-width:300px) {
   .mx-preview select { font-size:.775rem; padding-left:7px; padding-right:24px; background-position:right 6px center }
   .mx-preview footer,.mx-preview footer .mx-link { font-size:.75rem }
@@ -243,7 +253,10 @@
   padding:19px 22px;
   font-size:.94rem;
 }
-.mx-switch button:last-child { min-width:0 }
+.mx-switch button { min-width:0 }
+@container progress-detail (min-width:771px) {
+  .mx-switch:has(> :nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
 .mx-switch button:hover { border-color:#47556e }
 .mx-switch button[aria-pressed=true] {
   border-color:#4399ae;
@@ -256,6 +269,7 @@
 .mx-main,.mx-guide,.mx-records { padding:24px }
 .mx-main { display:flex; flex-direction:column }
 .mx-main .mx-caption { font-size:.875rem; margin:9px 0 0 }
+.mx-main .mx-coverage { font-size:.8125rem; color:var(--mx-muted); margin-top:5px; line-height:1.55 }
 .mx-main .mx-plot { min-height:285px; margin:22px 0 }
 .mx-tools { flex-wrap:wrap }
 .mx-legend { justify-content:flex-start; gap:10px 21px; font-size:.875rem }
@@ -267,6 +281,7 @@
 .mx-guide p { font-size:.91rem; line-height:1.6; margin-top:1rem }
 .mx-guide .mx-warning { color:#edcc97 }
 .mx-guide .mx-footnote { color:#dae1ef }
+.mx-citations > span { color:var(--mx-muted); font-size:.8125rem }
 .mx-citations {
   flex-wrap:wrap;
   margin-top:20px;

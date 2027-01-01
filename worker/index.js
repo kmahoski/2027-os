@@ -1,4 +1,5 @@
 import {feedRequest} from './feeds.js'
+import {progressRequest} from './progress.js'
 import {files} from './files.js'
 
 function serveFile(request,url) {
@@ -32,6 +33,7 @@ export default {
   async fetch(request,env,ctx){
     const url=new URL(request.url)
     if(url.pathname==='/api/feed')return feedRequest(request,env,ctx)
+    if(url.pathname==='/api/progress')return progressRequest(request,env,ctx)
     return serveFile(request,url)
   }
 }

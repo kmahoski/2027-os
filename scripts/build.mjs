@@ -1,4 +1,4 @@
-// Compile the existing static source and news handler into a self-contained Worker.
+// Compile static assets and the news and progress handlers into a self-contained Worker.
 import {readFile, readdir, mkdir, writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {createHash} from 'node:crypto'
@@ -12,9 +12,10 @@ for(const file of (await readdir('dist')).sort()){
   files['/'+file]=[type,bytes.toString('base64'),'"'+tag+'"']
 }
 const feeds=(await readFile('worker/feeds.js','utf8')).replaceAll(/^export /gm,'')
+const progress=(await readFile('worker/progress.js','utf8')).replaceAll(/^export /gm,'')
 const handler=(await readFile('worker/index.js','utf8')).replaceAll(/^import .*$/gm,'')
-const source=feeds+'\nconst files='+JSON.stringify(files)+'\n'+handler
+const source=feeds+'\n'+progress+'\nconst files='+JSON.stringify(files)+'\n'+handler
 await mkdir('dist/server',{recursive:true})
 await writeFile('dist/server/index.js',source)
-console.log(Object.keys(files).length+' assets, '+Buffer.byteLength(source)+' bytes including the RSS endpoint')
+console.log(Object.keys(files).length+' assets, '+Buffer.byteLength(source)+' bytes including the RSS and progress endpoints')
 

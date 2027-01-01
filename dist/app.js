@@ -127,7 +127,7 @@ function guide(){
     ['rss','News feed','Choose sources to follow. The feed checks publishers every 15 minutes while the app is open. If a source is down, its most recent saved copy stays available. Top headlines highlight science, robotics and AI labs from the sources you follow.'],
     ['bell','Topic watch','Follow keywords with the bell in the sidebar or toolbar. A dot marks unread matches.'],
     ['bookmark','Saved','Bookmark any item for later. Add a note from the reader to capture it in your journal for the selected date.'],
-    ['activity','AI progress','Inspect historical research data and export observations. The singularity tour explores hypothetical futures.'],
+    ['activity','AI progress','Compare current capability scores, task horizons and training estimates. Inspect earlier METR results in the archive or export any chart as CSV.'],
     ['sliders-horizontal','Your dashboard','Choose Customize overview in the sidebar or toolbar. Use the pencil on Quick links to change your shortcuts.'],
 
     ['orbit','Orbit','Each dot is a day. Select or drag around the ring to move through 2027. Use the left and right arrow keys for single days. The sun returns to today, or the nearest day in 2027.'],
