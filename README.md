@@ -4,7 +4,7 @@
 
 A personal AI observatory. Follow research, track how model capabilities change and explore what recursive self-improvement might look like. Keep a record of discoveries alongside your plans for 2027.
 
-![The Singularity in Strata, a sphere of spiraling light over cobalt waves](dist/strata.webp)
+![The Singularity in Strata, a lone hiker watching a solar eclipse above the clouds](dist/strata.webp)
 
 ## Run locally
 
@@ -52,7 +52,7 @@ The feed service contacts a fixed list of publishers. Headlines and excerpts lin
 
 ## Credits
 
-The three featured experiences each have a pair of AI-generated covers. Switching themes keeps your place in the carousel.
+The Horizon collection pairs a daylight scene with a night scene for each of the three featured experiences. All six covers are AI-generated. Switching themes keeps your place in the carousel.
 
 | Cover | Strata | Meridian |
 | --- | --- | --- |
