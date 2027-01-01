@@ -83,3 +83,11 @@ test('Meridian keeps Strata’s blue hue and readable contrast on dark surfaces'
   }
   assert.ok(firstPaint.includes(night.base))
 })
+
+test('The My 2027 sun retains transparency over the orbital sky',async()=>{
+  const image=await readFile(new URL('../dist/sun.webp',import.meta.url))
+  // The alpha flag is in the extended WebP header or the lossless bitstream.
+  const format=image.toString('ascii',12,16)
+  const alpha=format==='VP8X' ? image[20]&0x10 : format==='VP8L' && image[24]&0x10
+  assert.ok(alpha,'Export sun.webp with an alpha channel to keep the sky visible')
+})

@@ -15,8 +15,8 @@
 .has-note,.day-light{filter:drop-shadow(0 0 5px #ffb429) drop-shadow(0 0 10px #ffb34b)}
 .has-note{fill:#ffce77}.has-goal{fill:#8bc8ff}
 .corona{inset:0;border-radius:50%;background:radial-gradient(closest-side,#ff9a32b0 0%,#ffa53883 14%,#fa982b52 22%,#e7741423 33%,#e76a1810 48%,transparent 70%),radial-gradient(closest-side,#070e20a6 0%,#07152b62 75%,#09142a7a 89%,transparent)}
-.solar{inset:29.8%;mix-blend-mode:screen;animation:solar 8s infinite ease-in-out}
-.solar img{width:100%;height:100%;transform:translate(1.63%,1.4%);object-fit:contain}
+.solar{inset:29.8%;animation:solar 8s infinite ease-in-out}
+.solar img{width:100%;height:100%;transform:translate(.8%,.65%);object-fit:contain}
 @keyframes solar{0%,100%{filter:brightness(1.04) saturate(.9)}50%{filter:brightness(1.18) saturate(1.05)}}
 .track{border-radius:50%;display:flex;justify-content:center}
 .track>*{border-radius:50%;transform:translateY(-50%);position:absolute;top:0;aspect-ratio:1}
