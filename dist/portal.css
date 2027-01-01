@@ -44,6 +44,14 @@ body.personal .sky{left:var(--rail)}
 .art-1,.art-4,.art-7{--px:50%}.art-2,.art-5,.art-8{--px:99.75%}
 .art-3,.art-4,.art-5{--py:50%}.art-6,.art-7,.art-8{--py:99.75%}
 .art-9{background-image:url(./horizon.webp);background-position:96% center;background-size:cover}
+/* Share covers across Featured experiences, the media library and saved cards. */
+[data-cover=singularity]{--cover:url(./strata.webp)}
+[data-cover=token-lab]{--cover:url(./strata-language.webp)}
+[data-cover=orbit]{--cover:url(./strata-orbit.webp)}
+[data-theme=meridian] [data-cover=singularity]{--cover:url(./meridian.webp)}
+[data-theme=meridian] [data-cover=token-lab]{--cover:url(./meridian-language.webp)}
+[data-theme=meridian] [data-cover=orbit]{--cover:url(./meridian-orbit.webp)}
+.p-art[data-cover]{background-image:var(--cover);background-size:cover;background-position:65% center}
 .p-row-main:hover .p-art,.p-screen:hover .p-art{transform:scale(1.045)}
 .p-save{color:#8d9bb3}
 .p-save[aria-pressed=true]{color:var(--ice)}

@@ -4,7 +4,7 @@
 
 A personal AI observatory. Follow research, track how model capabilities change and explore what recursive self-improvement might look like. Keep a record of discoveries alongside your plans for 2027.
 
-![Fusion in Strata, with a connected globe above layered waves](dist/strata.webp)
+![The Singularity in Strata, a sphere of spiraling light over cobalt waves](dist/strata.webp)
 
 ## Run locally
 
@@ -52,6 +52,12 @@ The feed service contacts a fixed list of publishers. Headlines and excerpts lin
 
 ## Credits
 
-Fusion’s light and dark illustrations combine procedural waves with a globe drawn from public domain land outlines from [Natural Earth](https://www.naturalearthdata.com/).
+The three featured experiences each have a pair of AI-generated covers. Switching themes keeps your place in the carousel.
+
+| Cover | Strata | Meridian |
+| --- | --- | --- |
+| The Singularity | [Light](dist/strata.webp) | [Dark](dist/meridian.webp) |
+| Inside a language model | [Light](dist/strata-language.webp) | [Dark](dist/meridian-language.webp) |
+| Your year in orbit | [Light](dist/strata-orbit.webp) | [Dark](dist/meridian-orbit.webp) |
 
 The space, Lake Ohrid and editorial artwork is AI-generated. See bundled notices for [Inter](dist/inter-LICENSE.txt), [Newsreader](dist/newsreader-LICENSE.txt), [Lucide](dist/lucide-LICENSE.txt) and [Simple Icons](dist/simple-icons-LICENSE.txt). Publisher content and brand marks belong to their respective owners.

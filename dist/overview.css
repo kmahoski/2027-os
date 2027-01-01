@@ -16,29 +16,29 @@ body[data-route=overview] .portal-page {
   border-radius:21px;
   min-height:clamp(274px,21.45vw,350px);
   padding:34px 4.3%;
-  --fusion:url(./strata.webp);
-  background:#edf4ff;
+  background:linear-gradient(115deg,#f1f6ff,#deebff);
 }
 [data-theme=meridian] .p-hero {
-  --fusion:url(./meridian.webp);
-  background:#101628;
+  background:linear-gradient(115deg,#101a31,#020b20);
   border-color:#9ebcff20;
 }
-[data-theme=meridian] .p-hero[data-slide="0"]:before { filter:url(#meridian-globe) }
+/* Preserve the panorama's height on wide screens and its focal point on tablets. */
 .p-hero:before {
   content:"";
   position:absolute;
-  inset:0;
+  right:0;
+  top:0;
+  height:100%;
+  aspect-ratio:2.2;
+  max-width:67%;
+  pointer-events:none;
   z-index:-1;
-  background:var(--fusion) right 35%/auto 112% no-repeat;
-  mask-image:linear-gradient(90deg,transparent 13%,#000 53%);
+  background:var(--cover) 60% center/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 41%);
 }
-.p-hero[data-slide="1"]:before{background:url(./editorial.webp) right top/300% auto no-repeat}
-.p-hero[data-slide="2"]:before{background:url(./ohrid.webp) right center/cover no-repeat}
-.p-hero:not([data-slide="0"]):before{mask-image:linear-gradient(90deg,transparent 20%,#000 78%)}
 .p-hero-content{max-width:57%}
 .p-kicker{display:flex;align-items:center;gap:8px;font-weight:650;text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;color:var(--ice)}
-.portal-page .p-hero h1{font-size:clamp(2.625rem,3.95vw,4.5rem);font-weight:600;letter-spacing:-.063em;line-height:1.04;margin:17px 0 12px}
+.portal-page .p-hero h1{font-size:clamp(2.625rem,3.95vw,4.5rem);font-weight:600;letter-spacing:-.063em;line-height:1.04;margin:17px 0 12px;text-wrap:balance}
 .p-hero:not([data-slide="0"]) h1{font-size:clamp(2rem,3.1vw,3.625rem);max-width:12em}
 .p-hero p{font-size:clamp(1rem,1.2vw,1.19rem);letter-spacing:-.019em;color:var(--body);max-width:26em;line-height:1.5;text-wrap:balance}
 .hero-buttons{display:flex;align-items:center;margin-top:26px;gap:14px;flex-wrap:wrap}
@@ -60,10 +60,14 @@ body[data-route=overview] .portal-page {
 .p-carousel{right:23px}
 .p-carousel button{
   height:36px;width:36px;border-radius:50%;display:grid;place-items:center;
-  color:white;backdrop-filter:blur(16px);background:#0a214861;border:1px solid #fff8
+  color:white;backdrop-filter:blur(16px);background:#071d4399;border:1px solid #fff8
 }
 .p-carousel button:hover{background:#061437af}
-.p-dashes{right:116px;gap:0}
+.p-dashes{right:116px;gap:0;padding-inline:4px;isolation:isolate}
+.p-dashes:before{
+  content:"";position:absolute;inset:5px 0;z-index:-1;
+  background:#071d438f;border-radius:20px;backdrop-filter:blur(12px)
+}
 .p-dashes button{width:24px;height:36px;display:grid;place-items:center}
 .p-dashes button:before{content:'';width:7px;height:7px;border-radius:10px;background:#fff9;box-shadow:0 1px 3px #06133c55}
 .p-dashes button[aria-pressed=true]{width:32px}
@@ -129,15 +133,15 @@ body[data-route=overview] .portal-page {
   .p-shortcuts a{padding-inline:8px;gap:6px}
   .p-shortcuts b{font-size:.82rem}
 }
-@media(max-width:1240px){
-  .p-hero:before{background-size:auto 108%;mask-image:linear-gradient(90deg,transparent 20%,#000 62%)}
+@media(min-width:621px) and (max-width:940px){
+  .p-hero:before{mask-image:linear-gradient(90deg,transparent 18%,#000 48%)}
+  .p-hero[data-cover=token-lab] h1{font-size:clamp(1.7rem,4.2vw,2rem)}
 }
 @media(max-width:1000px){
   .p-deck{grid-template-columns:minmax(0,1fr)}
   .p-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .p-shortcuts a{padding:12px;gap:10px}
   .p-shortcuts b{font-size:.875rem}
-  .p-hero:before{background-size:auto 102%;mask-image:linear-gradient(90deg,transparent 28%,#000 66%)}
   .hero-buttons{gap:10px}
   .p-hero .btn,.chapter-list{padding-inline:15px}
 }
@@ -153,10 +157,15 @@ body[data-route=overview] .portal-page {
   .p-side .panel{border-radius:16px}
 }
 @media(max-width:620px){
-  .p-hero{align-items:flex-start;min-height:clamp(348px,82vw,412px);padding:24px 21px;border-radius:20px}
-  .p-hero-content{max-width:100%;padding-bottom:140px}
-  .p-hero[data-slide="0"]:before{background-size:auto 100%;background-position:80% top;inset:41% 0 0;mask-image:linear-gradient(transparent 0%,#000 35%)}
-  .p-hero:not([data-slide="0"]):before{inset:38% 0 0;mask-image:linear-gradient(transparent 5%,#000 49%)}
+  .p-hero{
+    --cover-height:clamp(170px,48vw,268px);
+    align-items:flex-start;min-height:0;padding:24px 21px;border-radius:20px
+  }
+  .p-hero-content{max-width:100%;padding-bottom:calc(var(--cover-height) - 24px)}
+  .p-hero:before{
+    top:auto;bottom:0;height:var(--cover-height);width:100%;max-width:none;
+    mask-image:linear-gradient(transparent,#000 22%)
+  }
   .portal-page .p-hero h1{font-size:clamp(2.125rem,9.1vw,2.75rem);margin:14px 0 8px}
   .p-hero:not([data-slide="0"]) h1{font-size:clamp(1.625rem,7.2vw,2.25rem);max-width:18em}
   .p-hero p{max-width:none;font-size:.94rem;line-height:1.5;text-wrap:pretty}
@@ -165,7 +174,7 @@ body[data-route=overview] .portal-page {
   .p-hero .btn,.chapter-list{padding-inline:13px;gap:7px;min-height:41px;font-size:.84rem}
   .chapter-list{background:var(--panel)}
   .p-carousel{right:14px;bottom:12px;gap:5px}
-  .p-dashes{right:96px;bottom:12px}
+  .p-dashes{left:14px;right:auto;bottom:12px}
   .p-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .p-shortcuts a{padding:12px 9px;gap:8px}
   .p-shortcuts b{font-size:.83rem}

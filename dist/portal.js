@@ -34,7 +34,8 @@ function mark(item,size=22){
 }
 function picture(item,options=''){
   const art=Number.isInteger(item.art)?item.art:2
-  return `<span aria-hidden="true" class="p-art art-${art} ${options}">${item.type==='Media'?`<span class="art-play">${icon(item.video?'play':item.category==='Interactive'?'orbit':'book-open',17)}</span>`:''}</span>`
+  const cover=item.type==='Media' && features.find(f=>item.url==='#'+f.path)
+  return `<span aria-hidden="true" class="p-art art-${art} ${options}"${cover?' data-cover="'+cover.path+'"':''}>${item.type==='Media'?`<span class="art-play">${icon(item.video?'play':item.category==='Interactive'?'orbit':'book-open',17)}</span>`:''}</span>`
 }
 function saveButton(item){
   const on=saved(item.url)
@@ -326,6 +327,7 @@ function feature(root){
     slide=(n+features.length)%features.length
     const t=features[slide]
     panel.dataset.slide=slide
+    panel.dataset.cover=t.path
     dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)))
     panel.querySelector('.p-hero-content').innerHTML=`
       <div class="p-kicker">${icon(t.icon,17)} ${t.type}</div>
