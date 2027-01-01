@@ -4,7 +4,7 @@
 
 A personal AI observatory. Follow research, track how model capabilities change and explore what recursive self-improvement might look like. Keep a record of discoveries alongside your plans for 2027.
 
-![The Singularity experience](dist/horizon.webp)
+![Fusion in Strata, with a connected globe above layered waves](dist/strata.webp)
 
 ## Run locally
 
@@ -18,17 +18,19 @@ Open [the dashboard](http://localhost:4173) in a modern browser. The development
 
 ## A first session
 
-- The dashboard opens in **Strata**. Select the moon in the header for **Meridian** dark mode or the sun to switch back. Your browser remembers the choice across visits and tabs.
-- Select your dashboard widgets. Open the bell to watch for keywords among unread stories from the publishers you follow. Use Ctrl or Cmd + K to search.
+- The **Fusion** dashboard opens in **Strata**. Select the moon in the header for **Meridian** dark mode or the sun to switch back. Your browser remembers the choice across visits and tabs.
+- Use the sidebar to choose widgets, set up topic alerts and manage your profile. On wide screens, the button beside the page title collapses the sidebar to icons. On phones, open the menu in the header. Press Ctrl or Cmd + K to search.
+- Switch between **Top**, **Labs**, **Robotics** and **Science** in AI headlines. The three-dot menu shows feed status, source controls and the choice of list or cards.
+- Select a benchmark in **AI progress** for a historical chart and its source. Choose **Full chart** to explore the data in detail.
 - Browse 12 RSS and Atom sources in **News feed** and **Research**. Save an article and turn a discovery into a journal entry.
-- Compare task horizons, evaluation scores and training compute in **AI progress**. Each chart includes its source and dates. The charts use historical data from [METR](https://metr.org/) and [Epoch AI](https://epoch.ai/).
+- Compare task horizons, evaluation scores and training compute using historical data from [METR](https://metr.org/) and [Epoch AI](https://epoch.ai/).
 - Explore five 3D scenes in **Singularity** and change the assumptions in the simulation. The results illustrate possible scenarios. They do not predict a date. Use **Token lab** to try temperature and next-token sampling.
 - Visit the **Media library** for lectures, podcasts and essays. Pin frequently used links from the **Directory** or add your own.
 - Open **My 2027** for an orbital calendar, quarterly plans, routine simulations, 53 Friday chapters, a time capsule and a year-end retrospective.
 
 ## Data and privacy
 
-The app saves entries, photos, preferences and bookmarks in IndexedDB and uses local storage for news and your theme choice. The theme stays on this device when you export a journal backup. Changing browser, hostname or port opens a separate journal. Clearing site data can erase your records.
+The app saves entries, photos, preferences and bookmarks in IndexedDB and uses local storage for news, appearance and sidebar preferences. The theme and sidebar layout stay on this device when you export a journal backup. Changing browser, hostname or port opens a separate journal. Clearing site data can erase your records.
 
 Use **Settings → Export backup** before switching devices or clearing storage. Restore replaces the current journal. Backups include photos and the full text of any sealed letter. The time capsule uses your device clock and provides no encryption. Keep backup files private.
 
@@ -36,12 +38,12 @@ The feed service contacts a fixed list of publishers. Headlines and excerpts lin
 
 ## Checks and build
 
-- `npm test` runs the calendar, backup, theme and feed tests.
+- `npm test` runs the calendar, backup, theme, feed and benchmark tests.
 - `npm run build` creates a self-contained Worker module in `dist/server/index.js` with the static assets and RSS endpoint.
 - `node scripts/update-snapshots.mjs` refreshes the bundled fallback from the publishers. Review the changes and rebuild after updating it.
 
 ## Credits
 
-Strata uses a procedural wave illustration. The Meridian globe uses public domain land outlines from [Natural Earth](https://www.naturalearthdata.com/).
+Fusion’s light and dark illustrations combine procedural waves with a globe drawn from public domain land outlines from [Natural Earth](https://www.naturalearthdata.com/).
 
 The space, Lake Ohrid and editorial artwork is AI-generated. Lake ambience is optional. See bundled notices for [Inter](dist/inter-LICENSE.txt), [Newsreader](dist/newsreader-LICENSE.txt), [Lucide](dist/lucide-LICENSE.txt) and [Simple Icons](dist/simple-icons-LICENSE.txt). Publisher content and brand marks belong to their respective owners.

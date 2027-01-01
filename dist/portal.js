@@ -1,3 +1,4 @@
+import {format} from './dates.js'
 import {icon} from './icons.js'
 import {brands} from './brands.js'
 import {resources} from './directory-data.js'
@@ -163,43 +164,111 @@ function manageSources(){
 function sourceStatus(){
   return `<button type="button" class="p-status" data-action="sources" title="See status by publisher">${e(feedStatus(state().muted))}</button>`
 }
-let homeTag='All', storyView='cards'
+let homeTag='Top', storyView='list'
+const headlineTopics={Top:'All',Labs:'Labs',Robotics:'Robotics',Science:'Research'}
 const layouts=`<div class="home-views" role="group" aria-label="Story layout">
   <button type="button" data-view="cards" class="icon-btn" aria-label="Show cards" title="Show cards">${icon('grid-2x2',17)}</button>
   <button type="button" data-view="list" class="icon-btn" aria-label="Show list" title="Show list">
     <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></svg>
   </button></div>`
+
+// One current headline per featured beat. Muted sources are excluded before
+// selection, and remaining slots fall back to the publisher-diverse roundup.
+function selectHeadlines(items,tag){
+  if(tag!=='Top')return roundup(items.filter(t=>t.category===headlineTopics[tag]),3)
+  const front=['Research','Robotics','Labs'].map(category=>items.find(t=>t.category===category)).filter(Boolean)
+  const remaining=items.filter(t=>!front.includes(t))
+  return front.concat(roundup(remaining,3-front.length))
+}
+function headlineRows(items){
+  const used=new Set()
+  return items.map((item,index)=>{
+    // Use the local illustration sheet, keeping repeated subjects distinct.
+    const title=item.title.toLowerCase()
+    const options=/protein|molecul|medicine|tumou?r/.test(title)?[4,8,2]:
+      /fusion|magnet|chip|computing/.test(title)?[1,3,8]:
+      item.category==='Robotics'?[0,6,3]:
+      item.category==='Labs'?[2,8,1]:
+      [item.art,4,2,8]
+    const art=options.find(n=>!used.has(n))
+    used.add(art)
+    return storyRow({...item,art},index,true)
+  }).join('')
+}
+
+function homeHeadlines(el){
+  el.innerHTML=`<section class="panel home-headlines" aria-labelledby="home-headlines">
+    <div class="home-news-head">
+      <h2 id="home-headlines">AI headlines</h2>
+      <div role="group" class="home-topics" aria-label="Headline topics">
+        ${Object.keys(headlineTopics).map(tag=>`<button type="button" data-tag="${tag}" aria-pressed="${homeTag===tag}">${tag}</button>`).join('')}
+      </div>
+      <button type="button" class="icon-btn home-filters" title="Feed status and layout" aria-label="Feed status and layout" aria-expanded="false" aria-controls="home-news-options">${icon('ellipsis',19)}</button>
+      <a href="#feed" class="home-all">All stories
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M14 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="home-options" id="home-news-options" hidden>
+      <div class="home-source-tools">
+        <div class="p-check" role="status"></div>
+        ${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}
+      </div>
+      ${layouts}
+    </div>
+    <div class="p-results" aria-live="polite"></div>
+  </section>`
+  const toggle=el.querySelector('.home-filters'), options=el.querySelector('.home-options')
+  const results=el.querySelector('.p-results'), status=el.querySelector('.p-check')
+  const views=el.querySelectorAll('[data-view]')
+  function setView(view){
+    storyView=el.dataset.layout=view
+    views.forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)))
+  }
+  function draw(){
+    status.innerHTML=sourceStatus()
+    toggle.title=feedStatus(state().muted)+' · Feed options'
+    const stories=selectHeadlines(currentStories(),homeTag)
+    results.innerHTML=headlineRows(stories)||`<div class="home-none">
+      <p>No matching headlines from your selected sources.</p>
+      <button type="button" class="btn" data-action="sources">Manage sources</button>
+    </div>`
+    results.querySelectorAll('.p-row').forEach((row,i)=>{
+      const item=stories[i]
+      row.querySelector('[data-open]').title=item.title
+      const time=row.querySelector('time')
+      if(!time)return
+      const date=new Date(item.date)
+      time.dateTime=date.toISOString()
+      time.title=timeText(item.date)
+      time.textContent=date.toLocaleDateString('en-US',{month:'short',day:'numeric',...(Date.now()-date>31536000000?{year:'numeric'}:{})})
+    })
+  }
+  toggle.onclick=()=>{
+    options.hidden=!options.hidden
+    toggle.setAttribute('aria-expanded',String(!options.hidden))
+  }
+  el.onkeydown=ev=>{
+    if(ev.key==='Escape'&&!options.hidden){toggle.click();toggle.focus()}
+  }
+  views.forEach(b=>b.onclick=()=>setView(b.dataset.view))
+  tabs(el,tag=>{homeTag=tag;draw()})
+  setView(storyView)
+  draw()
+  api.onLeave(watchFeeds(draw))
+}
 function newsBox(el,home=false,research=false){
-  let active=home?homeTag:'All'
-  let limit=home?3:15
+  if(home)return homeHeadlines(el)
+  let active='All', limit=15
   const options=research?['All','Preprints','Research news','Foundations']:filters
-  const initially=options.includes(active)?active:'All'
   el.innerHTML=`<section class="p-news panel">
-    <div class="p-section-head"><h2>${home?'':icon(research?'microscope':'radio',21)} ${research?'Reading desk':'Latest stories'}</h2>
-      <div class="p-inline">${home?layouts+'<button aria-label="Feed filters and status" title="Feed filters and status" aria-expanded="false" class="icon-btn home-filters">'+icon('sliders-horizontal',17)+'</button>'+jump('feed','All stories'):
-        `<div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}`}</div></div>
-    ${!home?`<div class="p-filterbar">${searchBar(research?'Search research':'Filter headlines and summaries')}<select class="p-publisher" aria-label="Publication"></select><label class="p-read-toggle"><input type="checkbox">Unread</label></div>`:''}
-    ${home?`<div class="home-options" hidden><div class="p-inline"><div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}</div>${tags(options,initially)}</div>`:tags(options,initially)}
+    <div class="p-section-head"><h2>${icon(research?'microscope':'radio',21)} ${research?'Reading desk':'Latest stories'}</h2>
+      <div class="p-inline"><div class="p-check"></div>${action('refresh','Refresh feeds','refresh-cw')}${action('sources','Manage sources','sliders-horizontal')}</div></div>
+    <div class="p-filterbar">${searchBar(research?'Search research':'Filter headlines and summaries')}<select class="p-publisher" aria-label="Publication"></select><label class="p-read-toggle"><input type="checkbox">Unread</label></div>
+    ${tags(options,active)}
     <div class="p-results"></div><div class="p-pagination"></div></section>`
   const target=el.querySelector('.p-results'),pagination=el.querySelector('.p-pagination')
   const search=el.querySelector('input[type=search]'),publisher=el.querySelector('.p-publisher')
   const unread=el.querySelector('input[type=checkbox]')
-  if(home){
-    const toggle=el.querySelector('.home-filters'), options=el.querySelector('.home-options')
-    const toggleFilters=open=>{
-      options.hidden=!open
-      toggle.setAttribute('aria-expanded',String(open))
-    }
-    toggle.onclick=()=>toggleFilters(options.hidden)
-    toggleFilters(active!=='All')
-    const views=el.querySelectorAll('[data-view]')
-    const layout=view=>{
-      storyView=el.dataset.layout=view
-      views.forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)))
-    }
-    views.forEach(b=>b.onclick=()=>layout(b.dataset.view))
-    layout(storyView)
-  }
   if(publisher)publisher.innerHTML='<option value="">All sources</option>'+sources.filter(s=>!state().muted.includes(s.id)&&(!research||['Labs','Research'].includes(s.category))).map(s=>`<option value="${s.id}">${e(s.name)}</option>`).join('')
   function draw(){
     let items=currentStories()
@@ -212,25 +281,17 @@ function newsBox(el,home=false,research=false){
     if(publisher?.value)items=items.filter(t=>t.sourceId===publisher.value)
     if(search?.value)items=items.filter(item=>matches(item,search.value))
     if(unread?.checked)items=items.filter(t=>!state().read.includes(t.url))
-    const shown=home?roundup(items,limit):items.slice(0,limit)
-    const seen=new Set()
-    const html=shown.map((t,i)=>{
-      if(home){
-        let art=t.art
-        while(seen.has(art))art=(art+1)%9
-        seen.add(art);t={...t,art}
-      }
-      return storyRow(t,i,home)
-    }).join('')
+    const shown=items.slice(0,limit)
+    const html=shown.map((t,i)=>storyRow(t,i)).join('')
     target.innerHTML=html||empty('No matching stories','Check your sources or try another filter.')
     target.querySelectorAll('img').forEach(img=>{img.onerror=()=>img.remove()})
-    pagination.innerHTML=!home&&shown.length<items.length?`<button class="btn">Show more · ${items.length-shown.length} remaining</button>`:''
+    pagination.innerHTML=shown.length<items.length?`<button class="btn">Show more · ${items.length-shown.length} remaining</button>`:''
     if(pagination.firstChild)pagination.firstChild.onclick=()=>{limit+=15;draw()}
     el.querySelector('.p-check').innerHTML=sourceStatus()
     if(publisher)publisher.disabled=active==='Foundations'
   }
-  const reset=()=>{limit=home?3:15;draw()}
-  tabs(el,tab=>{active=tab;if(home)homeTag=tab;if(publisher)publisher.value='';reset()})
+  const reset=()=>{limit=15;draw()}
+  tabs(el,tab=>{active=tab;if(publisher)publisher.value='';reset()})
   if(search){search.oninput=reset;unread.onchange=publisher.onchange=reset}
   draw()
   api.onLeave(watchFeeds(draw))
@@ -242,36 +303,38 @@ function newsBox(el,home=false,research=false){
   }
 }
 const features=[
- {type:'Featured experience',title:'The Singularity',description:'What happens when AI can improve itself?',label:'Begin journey',path:'singularity',icon:'sparkles'},
- {type:'Interactive lab',title:'Inside a language model',description:'Change the temperature, sample a token and see how a language model builds its next sentence.',label:'Open token lab',path:'token-lab',icon:'brain-circuit'},
- {type:'Personal space',title:'Your year in orbit',description:'Chart 365 days around the sun and keep a record of the ideas that shape your year.',label:'Explore 2027',path:'orbit',icon:'calendar-days'}
+ {type:'Interactive series',title:'The Singularity',description:'What happens when AI can improve itself?',label:'Begin journey',path:'singularity',icon:'sparkles'},
+ {type:'Interactive lab',title:'Inside a language model',description:'See how a model picks the next token.',label:'Open token lab',path:'token-lab',icon:'brain-circuit'},
+ {type:'Personal space',title:'Your year in orbit',description:'Follow your plans and memories through 2027.',label:'Explore 2027',path:'orbit',icon:'calendar-days'}
 ]
 let slide=0
 function feature(root){
   const panel=document.createElement('section')
   panel.className='p-hero';panel.setAttribute('aria-label','Featured experiences')
   root.append(panel)
-  const sound=document.createElement('button')
-  sound.className='hero-sound icon-btn'
-  sound.innerHTML=icon('audio-lines',19)
-  sound.onclick=()=>document.getElementById('sound').click()
+  panel.innerHTML=`<div class="p-hero-content" aria-live="polite" aria-atomic="true"></div>
+    <div class="p-dashes">${features.map((f,i)=>`<button aria-label="Show ${f.title}" data-slide="${i}"></button>`).join('')}</div>
+    <div class="p-carousel">
+      <button aria-label="Previous feature" title="Previous feature">${icon('chevron-left',18)}</button>
+      <button aria-label="Next feature" title="Next feature">${icon('chevron-right',18)}</button>
+    </div>`
+  const dots=panel.querySelectorAll('button[data-slide]')
+  dots.forEach(b=>b.onclick=()=>show(+b.dataset.slide))
+  panel.querySelector('.p-carousel button').onclick=()=>show(slide-1)
+  panel.querySelector('.p-carousel button:last-child').onclick=()=>show(slide+1)
   function show(n){
     slide=(n+features.length)%features.length
     const t=features[slide]
     panel.dataset.slide=slide
-    panel.innerHTML=`<div class="p-hero-content" aria-live="polite">
-      <div class="p-kicker">${icon(t.icon,16)} ${slide?t.type:'<span class="featured">Featured experience</span><span class="series">Interactive series</span>'}</div>
+    dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slide)))
+    panel.querySelector('.p-hero-content').innerHTML=`
+      <div class="p-kicker">${icon(t.icon,17)} ${t.type}</div>
       <h1>${t.title}</h1>
-      <p>${t.description}${slide?'':'<span class="feature-info"><br>Explore the possibilities in five chapters.</span>'}</p>
+      <p>${t.description}</p>
       <div class="hero-buttons">
-        <a class="btn primary" href="#${t.path}">${icon('play',16)} ${t.label}</a>
-        ${slide?'':`<button class="chapter-list">${icon('book-open',18)}5 chapters</button>`}
-      </div>
-    </div>
-    <div class="p-dashes">${features.map((f,i)=>`<button aria-label="Show ${f.title}" aria-pressed="${i===slide}" data-slide="${i}"></button>`).join('')}</div>
-    <div class="p-carousel">
-      <button aria-label="Previous feature" title="Previous feature">${icon('chevron-left',18)}</button><button aria-label="Next feature" title="Next feature">${icon('chevron-right',18)}</button></div>`
-    panel.append(sound)
+        <a class="btn primary" href="#${t.path}">${icon('play',15)} ${t.label}</a>
+        ${slide?'':`<button class="chapter-list">${icon('book-open',17)}5 chapters</button>`}
+      </div>`
     const chapters=panel.querySelector('.chapter-list')
     if(chapters)chapters.onclick=()=>api.dialog({
       title:'The Singularity',
@@ -284,13 +347,12 @@ function feature(root){
       ].map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol>`,
       submit:'Begin journey',hideCancel:true,onSubmit:()=>{location.hash='singularity'}
     })
-    panel.querySelectorAll('button[data-slide]').forEach(b=>b.onclick=()=>show(+b.dataset.slide))
-    panel.querySelector('.p-carousel button').onclick=()=>show(slide-1)
-    panel.querySelector('.p-carousel button:last-child').onclick=()=>show(slide+1)
   }
   show(slide)
 }
-const pins=()=>state().pins??directory.slice(0,8).map(x=>x.url)
+const defaultPins=['openai','claude','googlegemini','perplexity','huggingface','github']
+  .map(brand=>directory.find(item=>item.brand===brand).url)
+const pins=()=>state().pins?.length?state().pins:defaultPins
 function editPins(){
   const current=pins()
   api.dialog({title:'Quick links',body:`<p class="note">Choose up to eight shortcuts for your overview. Add your own websites in Directory.</p>
@@ -326,34 +388,56 @@ function editLink(item){
 }
 function shortcuts(el){
   const links=pins().map(url=>allLinks().find(v=>v.url===url)).filter(Boolean)
-  el.innerHTML=`<div class="p-section-head"><h2>${icon('zap',19)} Quick links</h2>${action('pins','Customize shortcuts','pencil')}</div>
-    <div class="p-shortcuts">${links.map(item=>`<a href="${remember(item)}" ${external} title="${e(item.title)}"><span>${mark(item,26)}</span><b>${e(item.title)}</b></a>`).join('')}</div>`
+  el.innerHTML=`<div class="p-section-head"><h2>Quick links</h2><div class="p-inline">${action('pins','Customize shortcuts','pencil')}<a class="p-jump" href="#directory">Directory</a></div></div>
+    <div class="p-shortcuts">${links.map(item=>`<a href="${remember(item)}" ${external} title="${e(item.title)}"><span>${mark(item,20)}</span><b>${e(item.title)}</b></a>`).join('')}</div>`
 }
 const widgets=[['feature','Featured experiences'],['metrics','AI progress'],['links','Quick links'],['media','From the media library'],['year','My 2027 journal']]
 export function customize(){
-  api.dialog({title:'Customize overview',body:`<p class="note">Choose which widgets appear alongside your intelligence feed.</p><div class="p-options">${widgets.map(([key,label])=>`<label class="p-option"><input type="checkbox" name="widgets" value="${key}" ${state().hidden.includes(key)?'':'checked'}>${label}</label>`).join('')}</div>`,
+  api.dialog({title:'Customize overview',body:`<p class="note">Choose which widgets appear alongside your AI headlines.</p><div class="p-options">${widgets.map(([key,label])=>`<label class="p-option"><input type="checkbox" name="widgets" value="${key}" ${state().hidden.includes(key)?'':'checked'}>${label}</label>`).join('')}</div>`,
     submit:'Save layout',onSubmit:f=>{
       state().hidden=widgets.map(([key])=>key).filter(key=>!f.getAll('widgets').includes(key))
       api.save();api.render()
     }})
 }
+function journalCard(){
+  const {missions,entries}=api.data
+  const progress=`${missions.filter(m=>m.done).length} of ${missions.length} missions complete · ${entries.filter(t=>t.friday).length} of 53 Fridays`
+  return `<section class="journal-card panel">
+    <a href="#orbit" title="${progress}">
+      <span class="journal-calendar">${icon('calendar-days',21)}</span>
+      <span><strong>My 2027</strong><time></time></span>
+      <span class="orbit-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    ${action('entry','Add journal entry','plus')}
+  </section>`
+}
+function updateJournalDate(){
+  const date=document.querySelector('.journal-card time')
+  if(!date)return
+  date.dateTime=api.selected
+  date.textContent=format(api.selected)
+  const button=date.closest('.journal-card').querySelector('button')
+  button.title='Add journal entry for '+date.textContent
+  button.setAttribute('aria-label',button.title)
+}
 export function renderOverview(root){
   const has=key=>!state().hidden.includes(key)
   if(has('feature'))feature(root)
-  root.insertAdjacentHTML('beforeend',`<div class="p-deck">
-      <nav class="home-nav" aria-label="Quick access">${['research','token-lab','directory','orbit'].map(key=>
-        `<a href="#${key}"><span>${icon(api.symbols[key],20)}</span>${key==='orbit'?'My 2027':api.labels[key]}${icon('chevron-right',16)}</a>`
-      ).join('')}</nav>
+  root.insertAdjacentHTML('beforeend',`
+    ${has('metrics')?'<div class="p-metrics-widget"></div>':''}
+    <div class="p-deck">
       <div class="p-feedbox"></div>
-      ${has('metrics')?'<div class="p-metrics-widget"></div>':''}
-      ${has('links')?'<section class="p-pins panel"></section>':''}
+      ${has('links')||has('year')?`<div class="p-side">
+        ${has('links')?'<section class="p-pins panel"></section>':''}
+        ${has('year')?journalCard():''}
+      </div>`:''}
     </div>
-    ${has('media')?`<section class="p-from"><div class="p-section-head"><h2>${icon('clapperboard',20)} Watch & explore</h2>${jump('media','Media library')}</div>
-      <div class="p-tiles">${media.slice(0,3).map(mediaCard).join('')}</div></section>`:''}
-    ${has('year')?`<section class="p-year panel"><div><h2>My 2027</h2><p>${api.data.missions.filter(m=>m.done).length} of ${api.data.missions.length} missions complete · ${api.data.entries.filter(t=>t.friday).length} of 53 Fridays</p></div><div class="row"><a class="btn" href="#orbit">${icon('orbit')} Year orbit</a><button class="btn primary" data-action="entry">${icon('plus')} Add entry</button></div></section>`:''}`)
+    ${has('media')?`<section class="p-from"><div class="p-section-head"><h2>Watch & explore</h2>${jump('media','Media library')}</div>
+      <div class="p-tiles">${media.slice(0,3).map(mediaCard).join('')}</div></section>`:''}`)
   newsBox(root.querySelector('.p-feedbox'),true)
   if(has('metrics'))renderMetricWidget(root.querySelector('.p-metrics-widget'),api)
   if(has('links'))shortcuts(root.querySelector('.p-pins'))
+  if(has('year'))updateJournalDate()
 }
 export function renderNews(root){
   const research=document.body.dataset.route==='research'
@@ -447,6 +531,7 @@ export function initPortal(context){
   updateCount()
   refresh()
   api.updateCount=updateCount
+  api.updateJournalDate=updateJournalDate
 }
 function topicMatch(item,word){
   const s=(item.title+' '+(item.summary||'')).toLowerCase()

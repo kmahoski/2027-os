@@ -38,7 +38,7 @@ test('First paint defaults to Strata, restores Meridian and ignores unknown them
   assert.match(a.label['aria-label'],/Meridian/)
   a.button.onclick()
   assert.deepEqual(a.layouts,['strata','meridian'])
-  assert.equal(a.meta.content,'#0b1013')
+  assert.equal(a.meta.content,'#091016')
   assert.match(a.label['aria-label'],/Strata/)
   const b=visit(t,stored)
   assert.equal(b.initial,'meridian')

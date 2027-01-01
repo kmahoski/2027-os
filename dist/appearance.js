@@ -6,7 +6,7 @@ export function initAppearance(button, icon, onLayout, toast) {
   function apply(theme) {
     const dark = theme === 'meridian'
     root.dataset.theme = dark ? 'meridian' : 'strata'
-    themeColor.content = dark ? '#0b1013' : '#f5f7fb'
+    themeColor.content = dark ? '#091016' : '#f4f7fc'
     button.innerHTML = icon(dark ? 'sun' : 'moon', 20)
     button.title = dark ? 'Switch to Strata light mode' : 'Switch to Meridian dark mode'
     button.setAttribute('aria-label', button.title)

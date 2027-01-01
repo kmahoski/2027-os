@@ -222,20 +222,67 @@ function plot(el,d,points,logs,compact,api) {
 }
 const chartBox = '<div class="mx-plot"><div class="mx-chart"></div><div class="mx-tip" hidden></div></div>'
 
-export function renderMetricWidget(element,api) {
-  const years = [...new Set(metr.map(row=>row[0].slice(0,4)))].filter(y=>+y>=2023)
-  element.innerHTML = `<section class="panel mx-widget">
-    <header class="mx-row"><h2>AI progress</h2>
-      <a class="mx-details" href="#metrics">All metrics ${api.icon('chevron-right',15)}</a></header>
-    <div class="mx-stat">
+// All three sparklines use the same release-date axis. Keep the zero baseline
+// and use a linear scale here, including for the two task horizons.
+function sparkline(d,records) {
+  const start = Date.UTC(2023,0,1)
+  const end = records.at(-1)
+  const max = d.horizon ? end.value : 1
+  const x = p=>(4 + 99*(p.time-start)/(end.time-start)).toFixed(1)
+  const y = p=>(35 - 24*p.value/max).toFixed(1)
+  const path = records.map((p,i)=>(i?'L':'M')+x(p)+' '+y(p)).join(' ')
+  const fill = 'mx-fill-'+d.key
+  return `<svg class="mx-spark" viewBox="0 0 112 40" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="${fill}" x2="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/>
+    </linearGradient></defs>
+    <path d="${path} V40 H${x(records[0])} Z" fill="url(#${fill})"/>
+    <path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${x(end)}" cy="${y(end)}" r="5" fill="currentColor" opacity=".2"/>
+    <circle cx="${x(end)}" cy="${y(end)}" r="2.8" fill="currentColor"/>
+  </svg>`
+}
 
+export function renderMetricWidget(element,api) {
+  const benchmarks = definitions.filter(d=>!d.compute)
+  element.innerHTML = `<section class="panel mx-widget" aria-label="METR task benchmarks">
+    <a class="mx-overview" href="#metrics">
+      <span>AI progress <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M7 6h11v11"/></svg></span>
+      <small>METR · ${dateLabel(benchmarks[0].points.at(-1),true)}</small>
+    </a>
+    <div class="mx-readings">${benchmarks.map(d=>{
+      const records = d.points.filter(p=>p.high && p.date>='2023')
+      const best = records.at(-1)
+      const title = d.horizon ? d.label : 'Best task score'
+      const detail = tipText(d,best)+(d.key==='p50'?' · Low reliability':'')
+      return `<button type="button" data-benchmark="${d.key}" aria-haspopup="dialog" title="${detail}">
+        <span><small>${title}</small><strong class="mx-big">${format(d,best.value)}</strong></span>
+        ${sparkline(d,records)}
+      </button>`
+    }).join('')}</div>
+  </section>`
+  element.querySelectorAll('[data-benchmark]').forEach(button=>button.onclick=()=>{
+    current=benchmarks.find(d=>d.key===button.dataset.benchmark)
+    openBenchmark(api)
+  })
+}
+
+function openBenchmark(api) {
+  const years = [...new Set(metr.map(row=>row[0].slice(0,4)))].filter(y=>+y>=2023)
+  const dialog = api.dialog({title:'AI progress',body:`<div class="mx-preview">
+    <div class="mx-stat">
       <select class="mx-measure" aria-label="AI progress metric">${menuOrder.map(d=>`<option value="${d.key}" ${d===current?'selected':''}>${d.key==='score'?'Best average task score':d.label}</option>`).join('')}</select>
       <select class="mx-year" aria-label="Best score through year">${years.map(y=>`<option ${y===years.at(-1)?'selected':''}>${y}</option>`).join('')}</select>
     </div>
-    <div class="mx-big"></div><div class="mx-caption"></div>
+    <div aria-live="polite"><div class="mx-big"></div><div class="mx-caption"></div></div>
     ${chartBox}
-    <footer class="mx-row"></footer>
-  </section>`
+    <p class="mx-summary"></p>
+    <footer class="mx-row">
+      <span></span>
+      <a class="btn primary" href="#metrics">Full chart ${api.icon('chevron-right',15)}</a>
+    </footer>
+  </div>`})
+  const element=dialog.querySelector('.mx-preview')
   const year=element.querySelector('.mx-year')
   let dispose
   function update() {
@@ -248,9 +295,12 @@ export function renderMetricWidget(element,api) {
     const points = [...new Map(best.map(p=>[p.date.slice(0,4)+'-'+Math.ceil(+p.date.slice(5,7)/3),p])).values()]
     const last = points.at(-1)
     element.querySelector('.mx-big').innerHTML = format(d,last.value)+(d.compute?'<small> FLOP</small>':'')
-    element.querySelector('.mx-caption').textContent = last.model+' · '+dateLabel(last,true)
-    element.querySelector('footer').innerHTML = `${external(d.source.url,d.source.name,api)}
-      <span>${d.key==='p50'?'Log · unreliable over 16h':d.compute?'Estimates · log scale':d.horizon?'Estimates · log scale':'Quarterly records'}</span>`
+    element.dataset.metric = d.key
+    element.querySelector('.mx-caption').textContent = last.model+' · '+dateLabel(last)
+    element.querySelector('.mx-summary').innerHTML = `${d.description}
+      ${d.key==='p50'?'<strong>METR warns that estimates above 16 hours are unreliable.</strong>':''}`
+    element.querySelector('footer span').innerHTML = `${external(d.source.url,d.source.name,api)}
+      ${d.compute?'Estimates · log scale':d.horizon?'Quarterly records · log scale':'Quarterly records'}`
     dispose = plot(element,d,points,d.horizon||d.compute,true,api)
   }
   year.onchange=update
@@ -258,7 +308,7 @@ export function renderMetricWidget(element,api) {
     current=definitions.find(d=>d.key===event.target.value)
     update()
   }
-  api.onLeave?.(()=>dispose?.())
+  dialog.addEventListener('close',()=>dispose?.(),{once:true})
   update()
 }
 
