@@ -168,7 +168,6 @@ $('#utilities').innerHTML=`<div id="extra-actions">
   <button class="icon-btn" id="personalize" data-action="customize" title="Customize overview" aria-label="Customize overview">${icon('sliders-horizontal',19)}</button>
   ${document.fullscreenEnabled?tool('expand','Full screen','maximize'):''}
   <button class="profile" aria-label="Your profile" title="Your profile"></button></div>
-  <button id="sound" aria-pressed="false"></button>
   <div class="rail-bottom"><button id="settings" title="Settings" aria-label="Settings">${icon('settings',19)}<span>Settings</span></button>${tool('guide','Quick guide','circle-help')}</div>`
 function showClock(){
   const now=new Date()
@@ -238,23 +237,6 @@ if($('#expand')){
     $('#expand').innerHTML=icon(full?'minimize':'maximize',20)
     $('#expand').ariaLabel=$('#expand').title=full?'Exit full screen':'Full screen'
   }
-}
-const lake=new Audio()
-lake.preload='none'
-lake.src='./ohrid.mp3'
-lake.loop=true
-lake.volume=.4
-function updateSound(){
-  const name=lake.paused?'Lake sounds':'Pause sounds'
-  $('#sound').title=name
-  $('#sound').setAttribute('aria-label',name)
-  $('#sound').innerHTML=icon('audio-lines',19)+'<span>'+name+'</span><i></i>'
-  $('#sound').setAttribute('aria-pressed',String(!lake.paused))
-}
-updateSound()
-lake.onplay=lake.onpause=updateSound
-$('#sound').onclick=async()=>{
-  try{if(lake.paused)await lake.play();else lake.pause()}catch{updateSound();toast('Lake ambience is unavailable.')}
 }
 $('#guide').onclick=guide
 const cleanups=[]

@@ -46,5 +46,5 @@ test('the static entry point, styles and bundled assets resolve locally', () => 
   const dir = new URL('../dist/', import.meta.url)
   const html = readFileSync(new URL('index.html', dir), 'utf8')
   const assets = [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(match => match[1])
-  for (const file of [...assets, 'ohrid.mp3', 'sun.webp', 'horizon.webp', 'editorial.webp', 'ohrid.webp']) assert.ok(existsSync(new URL(file, dir)), file)
+  for (const file of [...assets, 'sun.webp', 'horizon.webp', 'editorial.webp', 'ohrid.webp']) assert.ok(existsSync(new URL(file, dir)), file)
 })

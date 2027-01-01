@@ -54,4 +54,4 @@ The feed service contacts a fixed list of publishers. Headlines and excerpts lin
 
 Fusion’s light and dark illustrations combine procedural waves with a globe drawn from public domain land outlines from [Natural Earth](https://www.naturalearthdata.com/).
 
-The space, Lake Ohrid and editorial artwork is AI-generated. Lake ambience is optional. See bundled notices for [Inter](dist/inter-LICENSE.txt), [Newsreader](dist/newsreader-LICENSE.txt), [Lucide](dist/lucide-LICENSE.txt) and [Simple Icons](dist/simple-icons-LICENSE.txt). Publisher content and brand marks belong to their respective owners.
+The space, Lake Ohrid and editorial artwork is AI-generated. See bundled notices for [Inter](dist/inter-LICENSE.txt), [Newsreader](dist/newsreader-LICENSE.txt), [Lucide](dist/lucide-LICENSE.txt) and [Simple Icons](dist/simple-icons-LICENSE.txt). Publisher content and brand marks belong to their respective owners.

@@ -51,16 +51,13 @@ dialog::backdrop{background:#050e204f;backdrop-filter:blur(6px)}
 #nav{padding-top:2px}
 .p-group{margin-bottom:19px}
 .p-group>div{color:var(--muted);font-size:.75rem;font-weight:620;letter-spacing:.105em;text-transform:uppercase;padding:9px 13px 10px}
-.p-group a,#utilities>button,#settings{padding:0 13px;gap:13px;min-height:clamp(39px,5vh,48px);color:var(--body);font-size:.91rem;font-weight:490;border-radius:10px}
+.p-group a,#settings{padding:0 13px;gap:13px;min-height:clamp(39px,5vh,48px);color:var(--body);font-size:.91rem;font-weight:490;border-radius:10px}
 .p-group a{margin-bottom:4px}
 .p-group a:hover,#utilities button:hover,#tools .profile:hover{background:var(--surface);color:var(--text)}
 .p-group a[aria-current]{color:var(--ice);background:var(--tint);font-weight:570}
 .nav-saved{font-size:.78rem;margin-left:auto;padding:1px 7px;border-radius:6px;background:var(--tint);color:var(--ice)}
 #utilities{padding:12px 0 20px;margin:auto 0 0;border-top:1px solid var(--line)}
-#utilities>button,#utilities #settings{font-size:.875rem;width:100%}
-#utilities #sound[aria-pressed=true]{color:var(--ice)}
-#sound i{display:none;margin-left:auto;width:7px;height:7px;background:currentColor;border-radius:50%}
-#sound[aria-pressed=true] i{display:block}
+#utilities #settings{font-size:.875rem;width:100%}
 .rail-bottom{gap:8px}
 #utilities #extra-actions{justify-content:space-between;margin:1px 4px 10px}
 #menu-mask,#open-menu,#menu-close,#page-key .brand{display:none}
@@ -100,8 +97,8 @@ body:has(.nav-saved:not([hidden])) #tools a[href="#saved"]:after{
   .slim-rail{--rail:80px}
   .slim-rail #rail{padding:0;align-items:center}
   .slim-rail .p-wordmark{padding:0}
-  .slim-rail #rail :is(.brand span:last-child,.p-group span,.nav-saved,#sound span,#settings span,#sound i){display:none}
-  .slim-rail #rail :is(.p-group a,#settings,#sound,#guide){height:42px;width:44px;min-height:42px;padding:0;justify-content:center}
+  .slim-rail #rail :is(.brand span:last-child,.p-group span,.nav-saved,#settings span){display:none}
+  .slim-rail #rail :is(.p-group a,#settings,#guide){height:42px;width:44px;min-height:42px;padding:0;justify-content:center}
   .slim-rail #rail .rail-bottom{flex-direction:column;gap:0}
   .slim-rail .p-group{margin-bottom:12px}
   .slim-rail .p-group>div{font-size:0;padding:0;margin:14px 5px;border-top:1px solid var(--line)}
@@ -111,14 +108,14 @@ body:has(.nav-saved:not([hidden])) #tools a[href="#saved"]:after{
 }
 @media(max-height:840px){
   .p-group{margin-bottom:12px}
-  .p-group a,#utilities>button,#settings{min-height:38px}
+  .p-group a,#settings{min-height:38px}
   .p-wordmark{height:74px}
   .p-group>div{padding-block:5px 7px}
   #utilities{padding-block:7px 13px}
 }
 @media(max-height:720px){
   .p-group{margin-bottom:5px}
-  .p-group a,#utilities>button,#settings{min-height:34px;margin-bottom:2px}
+  .p-group a,#settings{min-height:34px;margin-bottom:2px}
   .p-wordmark{height:60px}
 }
 @media(max-width:1180px){

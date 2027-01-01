@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {feedRequest} from '../worker/feeds.js'
 import {progressRequest} from '../worker/progress.js'
 const port=Number(process.env.PORT||4173)
-const types={js:'text/javascript',html:'text/html',svg:'image/svg+xml',woff2:'font/woff2',json:'application/json',webp:'image/webp',txt:'text/plain',css:'text/css',mp3:'audio/mpeg'}
+const types={js:'text/javascript',html:'text/html',svg:'image/svg+xml',woff2:'font/woff2',json:'application/json',webp:'image/webp',txt:'text/plain',css:'text/css'}
 createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost:'+port)
   if(url.pathname==='/api/feed'||url.pathname==='/api/progress'){

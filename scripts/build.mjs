@@ -2,7 +2,7 @@
 import {readFile, readdir, mkdir, writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import {createHash} from 'node:crypto'
-const mime={'.webp':'image/webp','.mp3':'audio/mpeg','.ico':'image/x-icon','.svg':'image/svg+xml','.woff2':'font/woff2','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.json':'application/json'}
+const mime={'.webp':'image/webp','.ico':'image/x-icon','.svg':'image/svg+xml','.woff2':'font/woff2','.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.json':'application/json'}
 const files={}
 for(const file of (await readdir('dist')).sort()){
   const type=mime[extname(file)]
